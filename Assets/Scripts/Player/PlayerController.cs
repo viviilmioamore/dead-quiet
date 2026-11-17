@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerController : MonoBehaviour
@@ -225,25 +226,35 @@ public class PlayerController : MonoBehaviour
     private void HandleDebugInput()
     {
         // ========================================================
-        // DEBUG: Temporary sound test keys (remove later)
+        // DEBUG: Temporary sound test keys and reload key (remove later)
         // Key 1 = Suppressed pistol (7m)
         // Key 2 = Unsuppressed pistol (18m)
         // Key 3 = Shotgun (35m)
+        // Key R = Reload active scene
         // ========================================================
         var keyboard = Keyboard.current;
-        if (keyboard != null && soundConfig != null)
+        if (keyboard != null)
         {
-            if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame)
+            if (keyboard.rKey.wasPressedThisFrame)
             {
-                SoundSystem.Emit(transform.position, soundConfig.PistolSuppressedRadius);
+                SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+                return;
             }
-            else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame)
+
+            if (soundConfig != null)
             {
-                SoundSystem.Emit(transform.position, soundConfig.PistolUnsuppressedRadius);
-            }
-            else if (keyboard.digit3Key.wasPressedThisFrame || keyboard.numpad3Key.wasPressedThisFrame)
-            {
-                SoundSystem.Emit(transform.position, soundConfig.ShotgunRadius);
+                if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame)
+                {
+                    SoundSystem.Emit(transform.position, soundConfig.PistolSuppressedRadius);
+                }
+                else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame)
+                {
+                    SoundSystem.Emit(transform.position, soundConfig.PistolUnsuppressedRadius);
+                }
+                else if (keyboard.digit3Key.wasPressedThisFrame || keyboard.numpad3Key.wasPressedThisFrame)
+                {
+                    SoundSystem.Emit(transform.position, soundConfig.ShotgunRadius);
+                }
             }
         }
         // ========================================================

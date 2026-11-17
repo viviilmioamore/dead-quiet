@@ -23,10 +23,15 @@ public class PlayerConfig : ScriptableObject
     [Tooltip("Stamina recovered per second when not sprinting")]
     [SerializeField] private float staminaRegenRate = 15f;
 
+    [Header("Health")]
+    [Tooltip("Maximum player health capacity")]
+    [SerializeField] private float maxHealth = 100f;
+
     public float CrouchSpeed => crouchSpeed;
     public float WalkSpeed => walkSpeed;
     public float SprintSpeed => sprintSpeed;
     public float MaxStamina => maxStamina;
     public float StaminaDrainRate => staminaDrainRate;
     public float StaminaRegenRate => staminaRegenRate;
+    public float MaxHealth => maxHealth;
 }

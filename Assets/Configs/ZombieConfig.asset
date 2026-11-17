@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 412d17d4da92d5f4d85d692f44132c4d, type: 3}
+  m_Name: ZombieConfig
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieConfig
+  moveSpeedPatrol: 1.8
+  moveSpeedChase: 4.2
+  visionConeAngle: 90
+  visionRange: 8
+  loudSoundThreshold: 12
+  screamRadius: 5
+  searchDuration: 6
+  waypointPauseTime: 1
+  suspiciousWaitTime: 2
+  lostSightTimeout: 1
+  attackDamage: 20
+  attackRange: 0.8
+  attackCooldown: 1
