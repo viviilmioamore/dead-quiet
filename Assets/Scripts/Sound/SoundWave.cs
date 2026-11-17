@@ -1,0 +1,113 @@
+using UnityEngine;
+
+[RequireComponent(typeof(LineRenderer))]
+public class SoundWave : MonoBehaviour
+{
+    [SerializeField] private int segments = 64;
+    private LineRenderer lineRenderer;
+
+    private float targetRadius = 1f;
+    private float currentRadius = 0.05f;
+    private float expansionSpeed = 25f;
+    private float fadeDuration = 0.35f;
+    private float fadeTimer = 0f;
+    private bool isFading = false;
+    private readonly Color baseColor = new Color(1f, 0.2f, 0.2f, 0.7f);
+
+    private Vector3[] unitCirclePoints;
+
+    private void Awake()
+    {
+        lineRenderer = GetComponent<LineRenderer>();
+        ConfigureLineRenderer();
+        PrecomputeCircle();
+    }
+
+    private void ConfigureLineRenderer()
+    {
+        lineRenderer.useWorldSpace = false;
+        lineRenderer.loop = true;
+        lineRenderer.startWidth = 0.15f;
+        lineRenderer.endWidth = 0.15f;
+
+        if (lineRenderer.sharedMaterial == null)
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default");
+            if (shader == null) shader = Shader.Find("Sprites/Default");
+            lineRenderer.material = new Material(shader);
+        }
+
+        lineRenderer.startColor = baseColor;
+        lineRenderer.endColor = baseColor;
+    }
+
+    private void PrecomputeCircle()
+    {
+        unitCirclePoints = new Vector3[segments];
+        float angleStep = (2f * Mathf.PI) / segments;
+        for (int i = 0; i < segments; i++)
+        {
+            float angle = i * angleStep;
+            unitCirclePoints[i] = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f);
+        }
+        lineRenderer.positionCount = segments;
+    }
+
+    public void Initialize(float radius, SoundConfig config)
+    {
+        targetRadius = radius;
+        currentRadius = 0.05f;
+
+        if (config != null)
+        {
+            expansionSpeed = config.RingExpansionSpeed;
+            fadeDuration = config.RingFadeTime;
+            lineRenderer.startWidth = config.RingLineWidth;
+            lineRenderer.endWidth = config.RingLineWidth;
+        }
+
+        UpdateRingPositions(currentRadius);
+    }
+
+    private void Update()
+    {
+        if (!isFading)
+        {
+            currentRadius += expansionSpeed * Time.deltaTime;
+            if (currentRadius >= targetRadius)
+            {
+                currentRadius = targetRadius;
+                isFading = true;
+            }
+            UpdateRingPositions(currentRadius);
+        }
+        else
+        {
+            fadeTimer += Time.deltaTime;
+            float alpha = Mathf.Lerp(baseColor.a, 0f, fadeTimer / fadeDuration);
+            Color currentColor = new Color(baseColor.r, baseColor.g, baseColor.b, alpha);
+            lineRenderer.startColor = currentColor;
+            lineRenderer.endColor = currentColor;
+
+            if (fadeTimer >= fadeDuration)
+            {
+                Destroy(gameObject);
+            }
+        }
+    }
+
+    private void UpdateRingPositions(float radius)
+    {
+        if (unitCirclePoints == null || unitCirclePoints.Length != segments)
+        {
+            PrecomputeCircle();
+        }
+
+        Vector3[] positions = new Vector3[segments];
+        for (int i = 0; i < segments; i++)
+        {
+            positions[i] = unitCirclePoints[i] * radius;
+        }
+        lineRenderer.SetPositions(positions);
+    }
+}

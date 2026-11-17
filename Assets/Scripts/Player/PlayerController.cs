@@ -15,6 +15,9 @@ public class PlayerController : MonoBehaviour
     [Tooltip("Tunable gameplay parameters for the player")]
     [SerializeField] private PlayerConfig config;
 
+    [Tooltip("Tunable noise radii and footstep intervals")]
+    [SerializeField] private SoundConfig soundConfig;
+
     [Tooltip("Main camera used for screen-to-world mouse cursor calculation")]
     [SerializeField] private Camera mainCamera;
 
@@ -25,10 +28,12 @@ public class PlayerController : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 mouseWorldPos;
+    private float footstepTimer = 0f;
 
     public MovementMode CurrentMode => currentMode;
     public float CurrentStamina => currentStamina;
     public PlayerConfig Config => config;
+    public SoundConfig SoundConfig => soundConfig;
 
     private void Awake()
     {
@@ -39,6 +44,11 @@ public class PlayerController : MonoBehaviour
         if (mainCamera == null)
         {
             mainCamera = Camera.main;
+        }
+
+        if (soundConfig != null)
+        {
+            SoundSystem.Config = soundConfig;
         }
 
         if (config != null)
@@ -56,6 +66,8 @@ public class PlayerController : MonoBehaviour
         HandleInput();
         UpdateStaminaAndMode();
         UpdateMouseAim();
+        UpdateFootsteps();
+        HandleDebugInput();
     }
 
     private void FixedUpdate()
@@ -184,5 +196,58 @@ public class PlayerController : MonoBehaviour
             float targetAngle = Mathf.Atan2(lookDir.y, lookDir.x) * Mathf.Rad2Deg - 90f;
             rb.MoveRotation(targetAngle);
         }
+    }
+
+    private void UpdateFootsteps()
+    {
+        if (soundConfig == null) return;
+
+        bool isMoving = moveInput.sqrMagnitude > 0.001f;
+
+        if (!isMoving || currentMode == MovementMode.Crouch)
+        {
+            // Crouch or standing still is completely silent
+            footstepTimer = 0f;
+            return;
+        }
+
+        float interval = currentMode == MovementMode.Sprint ? soundConfig.SprintFootstepInterval : soundConfig.WalkFootstepInterval;
+        float radius = currentMode == MovementMode.Sprint ? soundConfig.SprintRadius : soundConfig.WalkRadius;
+
+        footstepTimer -= Time.deltaTime;
+        if (footstepTimer <= 0f)
+        {
+            SoundSystem.Emit(transform.position, radius);
+            footstepTimer = interval;
+        }
+    }
+
+    private void HandleDebugInput()
+    {
+        // ========================================================
+        // DEBUG: Temporary sound test keys (remove later)
+        // Key 1 = Suppressed pistol (7m)
+        // Key 2 = Unsuppressed pistol (18m)
+        // Key 3 = Shotgun (35m)
+        // ========================================================
+        var keyboard = Keyboard.current;
+        if (keyboard != null && soundConfig != null)
+        {
+            if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame)
+            {
+                SoundSystem.Emit(transform.position, soundConfig.PistolSuppressedRadius);
+            }
+            else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame)
+            {
+                SoundSystem.Emit(transform.position, soundConfig.PistolUnsuppressedRadius);
+            }
+            else if (keyboard.digit3Key.wasPressedThisFrame || keyboard.numpad3Key.wasPressedThisFrame)
+            {
+                SoundSystem.Emit(transform.position, soundConfig.ShotgunRadius);
+            }
+        }
+        // ========================================================
+        // END DEBUG
+        // ========================================================
     }
 }
