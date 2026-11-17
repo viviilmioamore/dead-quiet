@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7cc3b5874b9bf745971dddbf7b4cacd, type: 3}
+  m_Name: VisionConfig
+  m_EditorClassIdentifier: Assembly-CSharp::VisionConfig
+  coneOuterAngle: 110
+  coneInnerAngle: 90
+  coneRange: 12
+  flashlightIntensity: 1
+  flashlightColor: {r: 1, g: 1, b: 1, a: 1}
+  closeRangeRadius: 1.5
+  closeRangeIntensity: 0.5
+  closeRangeColor: {r: 0.85, g: 0.9, b: 1, a: 1}
+  ambientIntensity: 0.04
+  ambientColor: {r: 0.06, g: 0.07, b: 0.1, a: 1}
