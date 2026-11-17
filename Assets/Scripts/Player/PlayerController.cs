@@ -226,16 +226,17 @@ public class PlayerController : MonoBehaviour
     private void HandleDebugInput()
     {
         // ========================================================
-        // DEBUG: Temporary sound test keys and reload key (remove later)
-        // Key 1 = Suppressed pistol (7m)
-        // Key 2 = Unsuppressed pistol (18m)
-        // Key 3 = Shotgun (35m)
-        // Key R = Reload active scene
+        // DEBUG: Temporary sound / scene test keys (remove later)
+        // F1 = Suppressed pistol (7m)
+        // F2 = Unsuppressed pistol (18m)
+        // F3 = Shotgun (35m)
+        // F5 = Reload active scene
+        // (Keys 1/2/R are reserved for weapons)
         // ========================================================
         var keyboard = Keyboard.current;
         if (keyboard != null)
         {
-            if (keyboard.rKey.wasPressedThisFrame)
+            if (keyboard.f5Key.wasPressedThisFrame)
             {
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
                 return;
@@ -243,15 +244,15 @@ public class PlayerController : MonoBehaviour
 
             if (soundConfig != null)
             {
-                if (keyboard.digit1Key.wasPressedThisFrame || keyboard.numpad1Key.wasPressedThisFrame)
+                if (keyboard.f1Key.wasPressedThisFrame)
                 {
                     SoundSystem.Emit(transform.position, soundConfig.PistolSuppressedRadius);
                 }
-                else if (keyboard.digit2Key.wasPressedThisFrame || keyboard.numpad2Key.wasPressedThisFrame)
+                else if (keyboard.f2Key.wasPressedThisFrame)
                 {
                     SoundSystem.Emit(transform.position, soundConfig.PistolUnsuppressedRadius);
                 }
-                else if (keyboard.digit3Key.wasPressedThisFrame || keyboard.numpad3Key.wasPressedThisFrame)
+                else if (keyboard.f3Key.wasPressedThisFrame)
                 {
                     SoundSystem.Emit(transform.position, soundConfig.ShotgunRadius);
                 }

@@ -1,9 +1,15 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Central sound emitter. Any gameplay action that makes noise should call Emit().
+/// Spawns a SoundWave that expands visually and notifies listeners as the ring grows.
+/// </summary>
 public static class SoundSystem
 {
     private static readonly List<IHearSound> listeners = new List<IHearSound>();
+    private static readonly List<Collider2D> overlapBuffer = new List<Collider2D>(64);
+    private static readonly ContactFilter2D overlapFilter = new ContactFilter2D().NoFilter();
     private static GameObject soundWavePrefab;
     private static SoundConfig soundConfig;
 
@@ -34,11 +40,29 @@ public static class SoundSystem
         listeners.Clear();
     }
 
+    /// <summary>
+    /// Spawn a SoundWave at the given position. The ring expands over time and
+    /// notifies IHearSound listeners when it intersects their position/collider.
+    /// </summary>
     public static void Emit(Vector2 position, float radius)
     {
         if (radius <= 0.001f) return;
+        SpawnVisual(position, radius);
+    }
 
-        // 1. Notify listeners in range
+    /// <summary>
+    /// Called each frame by SoundWave while expanding.
+    /// Notifies each listener once when the growing radius reaches them.
+    /// </summary>
+    public static void NotifyReachedListeners(
+        Vector2 origin,
+        float currentRadius,
+        float maxRadius,
+        HashSet<IHearSound> alreadyNotified)
+    {
+        if (alreadyNotified == null) return;
+
+        // 1) Registered listeners (zombies, sound dummies, etc.)
         for (int i = listeners.Count - 1; i >= 0; i--)
         {
             var listener = listeners[i];
@@ -48,15 +72,31 @@ public static class SoundSystem
                 continue;
             }
 
-            float distance = Vector2.Distance(position, listener.ListenerPosition);
-            if (distance <= radius)
+            if (alreadyNotified.Contains(listener)) continue;
+
+            float distance = Vector2.Distance(origin, listener.ListenerPosition);
+            if (distance <= currentRadius)
             {
-                listener.OnHearSound(position, radius);
+                alreadyNotified.Add(listener);
+                listener.OnHearSound(origin, maxRadius);
             }
         }
 
-        // 2. Spawn SoundWave visual
-        SpawnVisual(position, radius);
+        // 2) Physics overlap — catches colliders that implement IHearSound
+        overlapBuffer.Clear();
+        Physics2D.OverlapCircle(origin, currentRadius, overlapFilter, overlapBuffer);
+        for (int i = 0; i < overlapBuffer.Count; i++)
+        {
+            Collider2D col = overlapBuffer[i];
+            if (col == null) continue;
+
+            IHearSound hear = col.GetComponent<IHearSound>();
+            if (hear == null) hear = col.GetComponentInParent<IHearSound>();
+            if (hear == null || alreadyNotified.Contains(hear)) continue;
+
+            alreadyNotified.Add(hear);
+            hear.OnHearSound(origin, maxRadius);
+        }
     }
 
     private static void SpawnVisual(Vector2 position, float radius)
@@ -77,7 +117,6 @@ public static class SoundSystem
         }
         else
         {
-            // Fallback: procedural creation
             GameObject waveObj = new GameObject("SoundWave");
             waveObj.transform.position = position;
             SoundWave wave = waveObj.AddComponent<SoundWave>();

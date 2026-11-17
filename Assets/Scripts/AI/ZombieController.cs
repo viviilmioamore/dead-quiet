@@ -61,6 +61,7 @@ public class ZombieController : MonoBehaviour, IHearSound
 
     public Vector2 ListenerPosition => transform.position;
     public ZombieState CurrentState => currentState;
+    public ZombieConfig Config => config;
 
     private void Awake()
     {

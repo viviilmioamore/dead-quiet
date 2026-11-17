@@ -22,6 +22,7 @@ MonoBehaviour:
   waypointPauseTime: 1
   suspiciousWaitTime: 2
   lostSightTimeout: 1
+  maxHealth: 100
   attackDamage: 20
   attackRange: 0.8
   attackCooldown: 1

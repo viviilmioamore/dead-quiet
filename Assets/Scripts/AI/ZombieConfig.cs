@@ -38,6 +38,10 @@ public class ZombieConfig : ScriptableObject
     [Tooltip("Time in seconds player must be out of sight before Alert drops to Search (1 second)")]
     [SerializeField] private float lostSightTimeout = 1f;
 
+    [Header("Health")]
+    [Tooltip("Maximum zombie hit points")]
+    [SerializeField] private float maxHealth = 100f;
+
     [Header("Combat")]
     [Tooltip("Damage dealt per attack (20 HP)")]
     [SerializeField] private float attackDamage = 20f;
@@ -58,6 +62,7 @@ public class ZombieConfig : ScriptableObject
     public float WaypointPauseTime => waypointPauseTime;
     public float SuspiciousWaitTime => suspiciousWaitTime;
     public float LostSightTimeout => lostSightTimeout;
+    public float MaxHealth => maxHealth;
     public float AttackDamage => attackDamage;
     public float AttackRange => attackRange;
     public float AttackCooldown => attackCooldown;

@@ -7,10 +7,15 @@ public class PlayerUI : MonoBehaviour
     [Header("Player References")]
     [SerializeField] private PlayerHealth playerHealth;
     [SerializeField] private PlayerController playerController;
+    [SerializeField] private PlayerWeapons playerWeapons;
 
     [Header("UI Bar RectTransforms")]
     [SerializeField] private RectTransform healthBarFill;
     [SerializeField] private RectTransform staminaBarFill;
+
+    [Header("Weapon / Ammo Overlay")]
+    [Tooltip("Text showing current weapon and ammo (next to health/stamina bars)")]
+    [SerializeField] private Text weaponStatusText;
 
     [Header("Hit Feedback Flash")]
     [SerializeField] private Image damageFlashImage;
@@ -25,6 +30,7 @@ public class PlayerUI : MonoBehaviour
     {
         if (playerHealth == null) playerHealth = FindFirstObjectByType<PlayerHealth>();
         if (playerController == null) playerController = FindFirstObjectByType<PlayerController>();
+        if (playerWeapons == null) playerWeapons = FindFirstObjectByType<PlayerWeapons>();
 
         if (playerHealth != null)
         {
@@ -58,6 +64,7 @@ public class PlayerUI : MonoBehaviour
     private void Update()
     {
         UpdateBars();
+        UpdateWeaponStatus();
     }
 
     private void UpdateBars()
@@ -73,6 +80,20 @@ public class PlayerUI : MonoBehaviour
             float maxStamina = playerController.Config != null ? playerController.Config.MaxStamina : 100f;
             float staminaPercent = Mathf.Clamp01(playerController.CurrentStamina / maxStamina);
             staminaBarFill.sizeDelta = new Vector2(staminaBarMaxWidth * staminaPercent, staminaBarFill.sizeDelta.y);
+        }
+    }
+
+    private void UpdateWeaponStatus()
+    {
+        if (weaponStatusText == null) return;
+
+        if (playerWeapons != null)
+        {
+            weaponStatusText.text = playerWeapons.WeaponStatusText;
+        }
+        else
+        {
+            weaponStatusText.text = "";
         }
     }
 

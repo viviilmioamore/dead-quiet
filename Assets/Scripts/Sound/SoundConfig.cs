@@ -13,6 +13,12 @@ public class SoundConfig : ScriptableObject
     [Tooltip("Sprint noise radius (6m)")]
     [SerializeField] private float sprintRadius = 6f;
 
+    [Tooltip("Melee strike noise radius (2.5m)")]
+    [SerializeField] private float meleeRadius = 2.5f;
+
+    [Tooltip("Stepping on broken glass / puddle noise radius (8m)")]
+    [SerializeField] private float glassOrPuddleRadius = 8f;
+
     [Tooltip("Suppressed pistol shot noise radius (7m)")]
     [SerializeField] private float pistolSuppressedRadius = 7f;
 
@@ -42,6 +48,8 @@ public class SoundConfig : ScriptableObject
     public float CrouchRadius => crouchRadius;
     public float WalkRadius => walkRadius;
     public float SprintRadius => sprintRadius;
+    public float MeleeRadius => meleeRadius;
+    public float GlassOrPuddleRadius => glassOrPuddleRadius;
     public float PistolSuppressedRadius => pistolSuppressedRadius;
     public float PistolUnsuppressedRadius => pistolUnsuppressedRadius;
     public float ShotgunRadius => shotgunRadius;

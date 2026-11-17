@@ -1,5 +1,10 @@
+using System.Collections.Generic;
 using UnityEngine;
 
+/// <summary>
+/// Expanding visual/functional sound ring. As the radius grows it notifies
+/// IHearSound listeners (zombies) when it reaches them.
+/// </summary>
 [RequireComponent(typeof(LineRenderer))]
 public class SoundWave : MonoBehaviour
 {
@@ -15,6 +20,8 @@ public class SoundWave : MonoBehaviour
     private readonly Color baseColor = new Color(1f, 0.2f, 0.2f, 0.7f);
 
     private Vector3[] unitCirclePoints;
+    private readonly HashSet<IHearSound> notifiedListeners = new HashSet<IHearSound>();
+    private Vector2 origin;
 
     private void Awake()
     {
@@ -57,6 +64,10 @@ public class SoundWave : MonoBehaviour
     {
         targetRadius = radius;
         currentRadius = 0.05f;
+        origin = transform.position;
+        notifiedListeners.Clear();
+        isFading = false;
+        fadeTimer = 0f;
 
         if (config != null)
         {
@@ -67,6 +78,8 @@ public class SoundWave : MonoBehaviour
         }
 
         UpdateRingPositions(currentRadius);
+        // Immediate check so listeners already inside the tiny start radius are notified
+        SoundSystem.NotifyReachedListeners(origin, currentRadius, targetRadius, notifiedListeners);
     }
 
     private void Update()
@@ -79,7 +92,9 @@ public class SoundWave : MonoBehaviour
                 currentRadius = targetRadius;
                 isFading = true;
             }
+
             UpdateRingPositions(currentRadius);
+            SoundSystem.NotifyReachedListeners(origin, currentRadius, targetRadius, notifiedListeners);
         }
         else
         {

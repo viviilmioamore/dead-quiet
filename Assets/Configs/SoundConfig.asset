@@ -15,6 +15,8 @@ MonoBehaviour:
   crouchRadius: 0
   walkRadius: 2
   sprintRadius: 6
+  meleeRadius: 2.5
+  glassOrPuddleRadius: 8
   pistolSuppressedRadius: 7
   pistolUnsuppressedRadius: 18
   shotgunRadius: 35
