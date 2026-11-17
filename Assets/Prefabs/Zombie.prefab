@@ -104,6 +104,7 @@ GameObject:
   - component: {fileID: 4343493255009974306}
   - component: {fileID: 3327952674600903239}
   - component: {fileID: 4839062142804721807}
+  - component: {fileID: 5755545150068396356}
   m_Layer: 0
   m_Name: Zombie
   m_TagString: Untagged
@@ -271,6 +272,21 @@ MonoBehaviour:
   exclamationMarkSprite: {fileID: -4337428819517682961, guid: eaf9e663207b0a14385c582e3d3b3bed, type: 3}
   currentState: 0
   canSeePlayer: 0
+--- !u!114 &5755545150068396356
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088377031822757187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b94652322136f0f4a9a97c1de072e00a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieMover
+  pathfindingConfig: {fileID: 11400000, guid: c42bf05a287354a45ba7b905ef959dd6, type: 2}
+  hasPath: 0
+  currentPathIndex: 0
 --- !u!1 &4002400971552803094
 GameObject:
   m_ObjectHideFlags: 0

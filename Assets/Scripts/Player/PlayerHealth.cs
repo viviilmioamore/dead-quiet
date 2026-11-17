@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,6 +9,8 @@ public class PlayerHealth : MonoBehaviour
 
     [Header("Runtime State")]
     [SerializeField] private float currentHealth;
+
+    public event Action<float, float> OnDamaged; // (damage, currentHealth)
 
     public float CurrentHealth => currentHealth;
     public float MaxHealth => config != null ? config.MaxHealth : 100f;
@@ -23,6 +26,9 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth = Mathf.Max(0f, currentHealth - damage);
 
+        Debug.Log($"Zombie hit player: -{damage:F0} HP, now {currentHealth:F0}");
+        OnDamaged?.Invoke(damage, currentHealth);
+
         if (currentHealth <= 0f)
         {
             Die();
@@ -36,12 +42,5 @@ public class PlayerHealth : MonoBehaviour
         // Full death & penalty rules will be implemented in later milestones (see GDD 3.4).
         // ========================================================
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-    }
-
-    private void OnGUI()
-    {
-        // Debug display of player health and stamina in top-left corner
-        GUI.color = Color.white;
-        GUI.Label(new Rect(10, 10, 300, 25), $"HP: {currentHealth:F0}/{MaxHealth:F0}");
     }
 }

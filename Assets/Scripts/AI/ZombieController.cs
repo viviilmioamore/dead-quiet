@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody2D))]
+[RequireComponent(typeof(ZombieMover))]
 public class ZombieController : MonoBehaviour, IHearSound
 {
     public enum ZombieState
@@ -38,6 +39,7 @@ public class ZombieController : MonoBehaviour, IHearSound
     [SerializeField] private bool canSeePlayer = false;
 
     private Rigidbody2D rb;
+    private ZombieMover zombieMover;
     private Transform playerTarget;
     private PlayerHealth playerHealth;
 
@@ -63,6 +65,7 @@ public class ZombieController : MonoBehaviour, IHearSound
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        zombieMover = GetComponent<ZombieMover>();
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
 
@@ -208,6 +211,7 @@ public class ZombieController : MonoBehaviour, IHearSound
         if (currentState == newState) return;
 
         currentState = newState;
+        if (zombieMover != null) zombieMover.Stop();
         UpdateIndicator();
 
         switch (currentState)
@@ -251,25 +255,27 @@ public class ZombieController : MonoBehaviour, IHearSound
     {
         if (waypoints == null || waypoints.Count == 0)
         {
-            rb.linearVelocity = Vector2.zero;
+            if (zombieMover != null) zombieMover.Stop();
             return;
         }
 
         Transform targetWp = waypoints[currentWaypointIndex];
         if (targetWp == null) return;
 
-        Vector2 toWp = (Vector2)targetWp.position - (Vector2)transform.position;
-        float dist = toWp.magnitude;
+        float dist = Vector2.Distance(transform.position, targetWp.position);
 
-        if (dist > 0.3f)
+        if (dist > 0.4f)
         {
             float speed = config != null ? config.MoveSpeedPatrol : 1.8f;
-            rb.linearVelocity = toWp.normalized * speed;
-            RotateTowards(toWp);
+            if (zombieMover != null)
+            {
+                zombieMover.SetDestination(targetWp.position);
+                zombieMover.MoveAlongPath(speed);
+            }
         }
         else
         {
-            rb.linearVelocity = Vector2.zero;
+            if (zombieMover != null) zombieMover.Stop();
             waypointWaitTimer += Time.deltaTime;
             float pauseTime = config != null ? config.WaypointPauseTime : 1f;
 
@@ -285,24 +291,26 @@ public class ZombieController : MonoBehaviour, IHearSound
     {
         if (!arrivedAtSound)
         {
-            Vector2 toSound = targetSoundPosition - (Vector2)transform.position;
-            float dist = toSound.magnitude;
+            float dist = Vector2.Distance(transform.position, targetSoundPosition);
 
-            if (dist > 0.4f)
+            if (dist > 0.5f)
             {
                 float speed = config != null ? config.MoveSpeedPatrol : 1.8f;
-                rb.linearVelocity = toSound.normalized * speed;
-                RotateTowards(toSound);
+                if (zombieMover != null)
+                {
+                    zombieMover.SetDestination(targetSoundPosition);
+                    zombieMover.MoveAlongPath(speed);
+                }
             }
             else
             {
                 arrivedAtSound = true;
-                rb.linearVelocity = Vector2.zero;
+                if (zombieMover != null) zombieMover.Stop();
             }
         }
         else
         {
-            rb.linearVelocity = Vector2.zero;
+            if (zombieMover != null) zombieMover.Stop();
             suspiciousWaitTimer += Time.deltaTime;
             float waitTime = config != null ? config.SuspiciousWaitTime : 2f;
 
@@ -316,32 +324,40 @@ public class ZombieController : MonoBehaviour, IHearSound
 
     private void UpdateAlert()
     {
-        Vector2 targetPos = canSeePlayer ? (Vector2)playerTarget.position : lastKnownPlayerPosition;
-        Vector2 toTarget = targetPos - (Vector2)transform.position;
-        float dist = toTarget.magnitude;
-
+        Vector2 targetPos = canSeePlayer && playerTarget != null ? (Vector2)playerTarget.position : lastKnownPlayerPosition;
         float speed = config != null ? config.MoveSpeedChase : 4.2f;
 
-        if (dist > 0.5f)
+        if (zombieMover != null)
         {
-            rb.linearVelocity = toTarget.normalized * speed;
-            RotateTowards(toTarget);
-        }
-        else
-        {
-            rb.linearVelocity = Vector2.zero;
+            zombieMover.SetDestination(targetPos);
+            zombieMover.MoveAlongPath(speed);
         }
 
-        // Attack check
-        if (playerTarget != null && dist <= (config != null ? config.AttackRange : 0.8f))
+        // Attack check: surface distance (fixes the bug where colliders prevent center distance from reaching attack range)
+        if (playerTarget != null)
         {
-            float cooldown = config != null ? config.AttackCooldown : 1f;
-            if (Time.time >= lastAttackTime + cooldown)
+            float myRadius = 0.5f;
+            var myCol = GetComponent<CircleCollider2D>();
+            if (myCol != null) myRadius = myCol.radius * transform.lossyScale.x;
+
+            float targetRadius = 0.5f;
+            var pCol = playerTarget.GetComponent<CircleCollider2D>();
+            if (pCol != null) targetRadius = pCol.radius * playerTarget.lossyScale.x;
+
+            float centerDist = Vector2.Distance(transform.position, playerTarget.position);
+            float surfaceDist = Mathf.Max(0f, centerDist - myRadius - targetRadius);
+
+            if (surfaceDist <= (config != null ? config.AttackRange : 0.8f))
             {
-                lastAttackTime = Time.time;
-                if (playerHealth != null)
+                float cooldown = config != null ? config.AttackCooldown : 1f;
+                if (Time.time >= lastAttackTime + cooldown)
                 {
-                    playerHealth.TakeDamage(config != null ? config.AttackDamage : 20f);
+                    lastAttackTime = Time.time;
+                    if (playerHealth == null) playerHealth = playerTarget.GetComponentInParent<PlayerHealth>();
+                    if (playerHealth != null)
+                    {
+                        playerHealth.TakeDamage(config != null ? config.AttackDamage : 20f);
+                    }
                 }
             }
         }
@@ -361,18 +377,20 @@ public class ZombieController : MonoBehaviour, IHearSound
 
     private void UpdateSearch()
     {
-        Vector2 toLastKnown = lastKnownPlayerPosition - (Vector2)transform.position;
-        float dist = toLastKnown.magnitude;
+        float dist = Vector2.Distance(transform.position, lastKnownPlayerPosition);
 
         if (dist > 0.6f)
         {
             float speed = config != null ? config.MoveSpeedPatrol : 1.8f;
-            rb.linearVelocity = toLastKnown.normalized * speed;
-            RotateTowards(toLastKnown);
+            if (zombieMover != null)
+            {
+                zombieMover.SetDestination(lastKnownPlayerPosition);
+                zombieMover.MoveAlongPath(speed);
+            }
         }
         else
         {
-            rb.linearVelocity = Vector2.zero;
+            if (zombieMover != null) zombieMover.Stop();
             searchTimer += Time.deltaTime;
 
             // Rotate left and right looking around
