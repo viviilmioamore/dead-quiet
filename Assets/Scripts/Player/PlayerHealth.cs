@@ -34,7 +34,10 @@ public class PlayerHealth : MonoBehaviour
             Die();
         }
     }
-
+    public void Heal(float amount)
+    {
+    currentHealth = Mathf.Min(MaxHealth, currentHealth + amount);
+    }
     private void Die()
     {
         // ========================================================

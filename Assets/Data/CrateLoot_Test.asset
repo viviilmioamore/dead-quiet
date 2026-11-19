@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0be3a24917c238c43abadd793964c82e, type: 3}
+  m_Name: CrateLoot_Test
+  m_EditorClassIdentifier: Assembly-CSharp::LootTable
+  interactRange: 1.5
+  searchTime: 1.5
+  searchNoiseRadius: 3
+  noiseInterval: 0.75
+  items:
+  - {fileID: 11400000, guid: 97728c281b309bf4895ffd51d21569fd, type: 2}
+  - {fileID: 11400000, guid: 97728c281b309bf4895ffd51d21569fd, type: 2}
+  - {fileID: 11400000, guid: 8b0229a153e6e0b4e9ca0496bd603464, type: 2}
+  - {fileID: 11400000, guid: abccdece0d7404649bee10282e29dc28, type: 2}
+  - {fileID: 11400000, guid: 02e52ff91d7e654438b9ce3e3ece24fe, type: 2}
