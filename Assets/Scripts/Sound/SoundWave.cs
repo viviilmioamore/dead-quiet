@@ -17,7 +17,7 @@ public class SoundWave : MonoBehaviour
     private float fadeDuration = 0.35f;
     private float fadeTimer = 0f;
     private bool isFading = false;
-    private readonly Color baseColor = new Color(1f, 0.2f, 0.2f, 0.7f);
+    private Color ringColor = new Color(1f, 0.2f, 0.2f, 0.7f);
 
     private Vector3[] unitCirclePoints;
     private readonly HashSet<IHearSound> notifiedListeners = new HashSet<IHearSound>();
@@ -44,8 +44,10 @@ public class SoundWave : MonoBehaviour
             lineRenderer.material = new Material(shader);
         }
 
-        lineRenderer.startColor = baseColor;
-        lineRenderer.endColor = baseColor;
+        lineRenderer.startColor = ringColor;
+        lineRenderer.endColor = ringColor;
+        lineRenderer.sortingLayerName = "Effects";
+        lineRenderer.sortingOrder = 10;
     }
 
     private void PrecomputeCircle()
@@ -77,6 +79,12 @@ public class SoundWave : MonoBehaviour
             lineRenderer.endWidth = config.RingLineWidth;
         }
 
+        // Color by radius: quiet yellow -> medium orange -> loud red (from VFXSettings SO)
+        VFXSettings vfxSettings = VFXManager.Instance != null ? VFXManager.Instance.Settings : null;
+        ringColor = vfxSettings != null ? vfxSettings.GetSoundWaveColor(radius) : DefaultColorForRadius(radius);
+        lineRenderer.startColor = ringColor;
+        lineRenderer.endColor = ringColor;
+
         UpdateRingPositions(currentRadius);
         // Immediate check so listeners already inside the tiny start radius are notified
         SoundSystem.NotifyReachedListeners(origin, currentRadius, targetRadius, notifiedListeners);
@@ -99,8 +107,8 @@ public class SoundWave : MonoBehaviour
         else
         {
             fadeTimer += Time.deltaTime;
-            float alpha = Mathf.Lerp(baseColor.a, 0f, fadeTimer / fadeDuration);
-            Color currentColor = new Color(baseColor.r, baseColor.g, baseColor.b, alpha);
+            float alpha = Mathf.Lerp(ringColor.a, 0f, fadeTimer / Mathf.Max(0.01f, fadeDuration));
+            Color currentColor = new Color(ringColor.r, ringColor.g, ringColor.b, alpha);
             lineRenderer.startColor = currentColor;
             lineRenderer.endColor = currentColor;
 
@@ -109,6 +117,13 @@ public class SoundWave : MonoBehaviour
                 Destroy(gameObject);
             }
         }
+    }
+
+    private static Color DefaultColorForRadius(float r)
+    {
+        if (r <= 5f) return new Color(1.0f, 0.92f, 0.28f, 0.72f);
+        if (r >= 15f) return new Color(1.0f, 0.18f, 0.14f, 0.85f);
+        return new Color(1.0f, 0.55f, 0.15f, 0.78f);
     }
 
     private void UpdateRingPositions(float radius)

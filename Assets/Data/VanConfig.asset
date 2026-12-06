@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdc0bb29f0073b945bf4710c7aa7989d, type: 3}
+  m_Name: VanConfig
+  m_EditorClassIdentifier: Assembly-CSharp::VanConfig
+  recipes:
+  - {fileID: 11400000, guid: bf5d5b3ff3528a14ca8f9d513bb2c39d, type: 2}
+  - {fileID: 11400000, guid: dda63cc5bba6f7a42a2dc771745efae6, type: 2}
+  - {fileID: 11400000, guid: 4090d9e2d843dd0448b64f85b1f7496e, type: 2}
+  keyParts:
+  - {fileID: 11400000, guid: fddeb52628c66d145832f8cd70a9f2d4, type: 2}
+  - {fileID: 11400000, guid: a5a846aa56ae1774c93bcf5a8c24ed73, type: 2}
+  - {fileID: 11400000, guid: da73298875ff17b4f89959d42ce1c00d, type: 2}
+  - {fileID: 11400000, guid: 58d2afdd02ccd514cb97882e50d3c94f, type: 2}
+  finalReadinessPercent: 100
+  finalUnlockedText: Final raid unlocked
+  background: {r: 0.05, g: 0.07, b: 0.12, a: 1}
+  vanBody: {r: 0.16, g: 0.18, b: 0.22, a: 1}
+  zonePanel: {r: 0.09, g: 0.11, b: 0.16, a: 1}
+  rowColor: {r: 0.14, g: 0.16, b: 0.22, a: 1}
+  rowHover: {r: 0.32, g: 0.24, b: 0.12, a: 1}
+  accent: {r: 1, g: 0.62, b: 0.12, a: 1}
+  accentHover: {r: 1, g: 0.8, b: 0.3, a: 1}
+  accentPressed: {r: 0.8, g: 0.45, b: 0.08, a: 1}
+  disabled: {r: 0.3, g: 0.32, b: 0.38, a: 1}
+  textPrimary: {r: 0.92, g: 0.93, b: 0.95, a: 1}
+  textDim: {r: 0.55, g: 0.58, b: 0.65, a: 1}
+  textOnAccent: {r: 0.05, g: 0.07, b: 0.12, a: 1}
+  headerFontSize: 30
+  bodyFontSize: 22
+  smallFontSize: 18
+  rowHeight: 46
+  margin: 16

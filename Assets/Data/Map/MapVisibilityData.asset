@@ -1,0 +1,125 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3bcfb5b249839444da353764cd1aec86, type: 3}
+  m_Name: MapVisibilityData
+  m_EditorClassIdentifier: Assembly-CSharp::MapVisibilityData
+  levels:
+  - label: 'Level 0: Parking Lot'
+    minVisited: 0
+    requiresFullVan: 0
+    newBuildings:
+    - {fileID: 11400000, guid: fa28ee255d714684da158e80ad04ef8a, type: 2}
+    - {fileID: 11400000, guid: 62ef761945094f94da1778f80dbd8bdc, type: 2}
+  - label: 'Level 1: 1-2 Cleared'
+    minVisited: 1
+    requiresFullVan: 0
+    newBuildings:
+    - {fileID: 11400000, guid: 80aa96c11ed1f0f45a096fa713ad9e62, type: 2}
+    - {fileID: 11400000, guid: 63a248101a098684c814d9834ae33f82, type: 2}
+  - label: 'Level 2: 3-4 Cleared'
+    minVisited: 3
+    requiresFullVan: 0
+    newBuildings:
+    - {fileID: 11400000, guid: 1bae5e01c5efafc46b16dbd9102f3937, type: 2}
+  - label: 'Level 3: Finale'
+    minVisited: 0
+    requiresFullVan: 1
+    newBuildings:
+    - {fileID: 11400000, guid: 204647c4224b574499805313cc719dde, type: 2}
+  buildings:
+  - {fileID: 11400000, guid: fa28ee255d714684da158e80ad04ef8a, type: 2}
+  - {fileID: 11400000, guid: 62ef761945094f94da1778f80dbd8bdc, type: 2}
+  - {fileID: 11400000, guid: 80aa96c11ed1f0f45a096fa713ad9e62, type: 2}
+  - {fileID: 11400000, guid: 63a248101a098684c814d9834ae33f82, type: 2}
+  - {fileID: 11400000, guid: 1bae5e01c5efafc46b16dbd9102f3937, type: 2}
+  - {fileID: 11400000, guid: 204647c4224b574499805313cc719dde, type: 2}
+  districts:
+  - name: Parking Lot
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0.45
+      height: 0.5
+    revealLevel: 0
+  - name: Residential
+    area:
+      serializedVersion: 2
+      x: 0.45
+      y: 0
+      width: 0.55
+      height: 0.5
+    revealLevel: 1
+  - name: Downtown
+    area:
+      serializedVersion: 2
+      x: 0.25
+      y: 0.5
+      width: 0.5
+      height: 0.3
+    revealLevel: 2
+  - name: Highway 66
+    area:
+      serializedVersion: 2
+      x: 0
+      y: 0.8
+      width: 1
+      height: 0.2
+    revealLevel: 3
+  vanMapPosition: {x: 0.24, y: 0.12}
+  streetX:
+  - 0.2
+  - 0.45
+  - 0.7
+  - 0.9
+  streetY:
+  - 0.25
+  - 0.5
+  - 0.8
+  maxLevelWithoutFinal: 2
+  electricsSystemIndex: 0
+  electricsBonusLevels: 1
+  finalRequiredPercent: 100
+  finalRequiredCanisters: 1
+  finalRequiredKeycard: {fileID: 11400000, guid: a7c4e9b2f1d843609e5a2c7b4f81d305, type: 2}
+  requireSelectionToExit: 1
+  fuelItem: {fileID: 11400000, guid: 58b0a68d5ba6e504f85140a97031f280, type: 2}
+  startingCanisters: 2
+  engineSystemIndex: 1
+  engineFuelDiscount: 0.5
+  engineDiscountMinCost: 2
+  fogRevealDelay: 0.4
+  fogRevealSeconds: 2.5
+  noiseInterval: 0.07
+  headerFontSize: 36
+  bodyFontSize: 26
+  smallFontSize: 20
+  headerHeight: 70
+  statusHeight: 52
+  iconSize: 64
+  mapWidthShare: 0.64
+  fogAlpha: 0.86
+  dimColor: {r: 0, g: 0, b: 0, a: 0.78}
+  panelColor: {r: 0.1, g: 0.08, b: 0.07, a: 0.97}
+  paperColor: {r: 0.82, g: 0.74, b: 0.58, a: 1}
+  paperEdgeColor: {r: 0.35, g: 0.27, b: 0.18, a: 1}
+  inkColor: {r: 0.2, g: 0.14, b: 0.09, a: 1}
+  streetColor: {r: 0.45, g: 0.37, b: 0.27, a: 0.7}
+  fogTint: {r: 0.58, g: 0.6, b: 0.62, a: 1}
+  iconColor: {r: 0.75, g: 0.22, b: 0.15, a: 1}
+  iconVisitedColor: {r: 0.3, g: 0.55, b: 0.25, a: 1}
+  iconSelectedColor: {r: 0.12, g: 0.12, b: 0.12, a: 1}
+  textColor: {r: 0.92, g: 0.85, b: 0.72, a: 1}
+  dimTextColor: {r: 0.62, g: 0.55, b: 0.46, a: 1}
+  accentColor: {r: 1, g: 0.7, b: 0.25, a: 1}
+  warnColor: {r: 0.95, g: 0.45, b: 0.3, a: 1}
+  buttonDisabledColor: {r: 0.35, g: 0.3, b: 0.26, a: 1}

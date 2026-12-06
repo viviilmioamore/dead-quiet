@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f3455882ff541240acb144cc18f9178, type: 3}
+  m_Name: Recipe_Brick
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  displayName: Brick
+  inputs:
+  - item: {fileID: 11400000, guid: ff7f493d4d5fc1c4ea1f5e11ee419693, type: 2}
+    count: 2
+  output: {fileID: 11400000, guid: f57f24695ebb75e498ab92e16bae74bd, type: 2}
+  outputCount: 1

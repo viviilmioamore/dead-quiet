@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1683a18b8699c5141887556cdfb0c926, type: 3}
+  m_Name: UITheme
+  m_EditorClassIdentifier: Assembly-CSharp::UITheme
+  primaryFont: {fileID: 11400000, guid: 7c9c6f741ac56004792a9893bf74b165, type: 2}
+  legacyFallbackFont: {fileID: 12800000, guid: 9c37ffe3f034f9d4086c0df84c42d3ee, type: 3}
+  headingFontSize: 56
+  subheadingFontSize: 42
+  bodyFontSize: 34
+  labelFontSize: 30
+  smallFontSize: 28
+  buttonFontSize: 38
+  hudNumberFontSize: 44
+  titleFontSize: 56
+  headerFontSize: 42
+  captionFontSize: 28
+  tmpOutlineWidth: 0.22
+  tmpOutlineColor: {r: 0.04, g: 0.05, b: 0.06, a: 0.95}
+  panelColor: {r: 0.078, g: 0.094, b: 0.11, a: 0.92}
+  panelSecondaryColor: {r: 0.114, g: 0.137, b: 0.161, a: 0.96}
+  slotColor: {r: 0.145, g: 0.173, b: 0.2, a: 0.96}
+  borderColor: {r: 0.32, g: 0.36, b: 0.38, a: 0.9}
+  dimOverlayColor: {r: 0.03, g: 0.04, b: 0.05, a: 0.78}
+  accentRust: {r: 0.784, g: 0.392, b: 0.118, a: 1}
+  highlightAmber: {r: 0.949, g: 0.702, b: 0.239, a: 1}
+  secondarySage: {r: 0.498, g: 0.561, b: 0.525, a: 1}
+  dangerRed: {r: 0.702, g: 0.204, b: 0.169, a: 1}
+  textLight: {r: 0.91, g: 0.886, b: 0.816, a: 1}
+  textMuted: {r: 0.58, g: 0.62, b: 0.59, a: 1}
+  successGreen: {r: 0.42, g: 0.76, b: 0.44, a: 1}
+  buttonNormal: {r: 0.18, g: 0.21, b: 0.24, a: 0.98}
+  buttonHover: {r: 0.784, g: 0.392, b: 0.118, a: 0.98}
+  buttonPressed: {r: 0.949, g: 0.702, b: 0.239, a: 1}
+  buttonDisabled: {r: 0.16, g: 0.18, b: 0.2, a: 0.55}
+  categoryWeaponBorder: {r: 0.702, g: 0.204, b: 0.169, a: 1}
+  categoryAmmoBorder: {r: 0.784, g: 0.392, b: 0.118, a: 1}
+  categoryMedicalBorder: {r: 0.31, g: 0.651, b: 0.42, a: 1}
+  categoryResourceBorder: {r: 0.498, g: 0.561, b: 0.525, a: 1}
+  categoryKeyPartBorder: {r: 0.949, g: 0.702, b: 0.239, a: 1}
+  categoryConsumableBorder: {r: 0.878, g: 0.624, b: 0.243, a: 1}
+  categoryToolBorder: {r: 0.427, g: 0.553, b: 0.651, a: 1}
+  fallbackItemIcon: {fileID: 21300000, guid: 7878ab9da4ceae1458f471a629bca072, type: 3}
+  tooltipDelay: 0.15
+  dailyIconSize: 132
+  dailySpecialIconSize: 152
+  buttonPlateSprite: {fileID: 21300000, guid: 17f4cbbc18e04214983a70767b82013b, type: 3}
+  closeButtonSprite: {fileID: 21300000, guid: a177ef698cadb0944b7e683fa6b3f219, type: 3}
+  gaugeFrameSprite: {fileID: 21300000, guid: 0263a2b3bd2cd9f42a8978604c2a7dda, type: 3}
+  stickyNoteSprite: {fileID: 21300000, guid: 2fbcbb0361cc1be4493ed2e28184bebe, type: 3}
+  woodPlateSprite: {fileID: 21300000, guid: bfeec1aa646670d4785bab524a697a3d, type: 3}
+  panelPadding: 32
+  elementSpacing: 16
+  buttonHeight: 90
+  buttonMinWidth: 320
+  inventorySlotSize: 120
+  inventoryIconSize: 96
+  hudIconSize: 80
+  tooltipMinWidth: 520
+  borderThickness: 2
+  panelFadeDuration: 0.2
+  panelSlideOffset: 18
+  buttonPressScale: 0.96
+  buttonHoverScale: 1.03
+  buttonScaleSpeed: 16
+  barSmoothSpeed: 8
+  lowHpThreshold: 0.3
+  lowHpPulseSpeed: 4.5
+  lowHpBorderMaxAlpha: 0.65
+  hoverSoundVolume: 0.18
+  clickSoundVolume: 0.28

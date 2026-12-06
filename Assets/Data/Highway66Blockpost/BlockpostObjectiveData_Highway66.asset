@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93fa1b71dd78ef341b3dbdaf8d678e50, type: 3}
+  m_Name: BlockpostObjectiveData_Highway66
+  m_EditorClassIdentifier: Assembly-CSharp::BlockpostObjectiveData
+  panelHeader: Objective
+  reachBoothText: Reach the control booth
+  insertKeycardText: Insert the highway keycard
+  startGeneratorText: Start the generator
+  raiseBarrierText: Raise the barrier
+  runToVanText: Run back to the van!
+  missingKeycardNotice: You need the highway keycard
+  findKeycardObjective: Find the highway keycard in Apartment Block
+  introBannerText: 'Highway 66 Blockpost: Reach the booth, start the generator, raise
+    the barrier, return to the van.'
+  introBannerDuration: 4
+  hideArrowDistance: 5
+  edgeMarginPx: 64
+  barrierDownHint: The barrier is still down. Start the generator and raise it.
+  barrierDownHintCooldown: 10
+  driveAwayPrompt: '[E] Drive away'
+  finishFadeDuration: 1.5
+  headlightShutoffDistance: 18

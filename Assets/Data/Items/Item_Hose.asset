@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7eb8f86e71062514fbcee14099ee14d5, type: 3}
+  m_Name: Item_Hose
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  displayName: Hose
+  icon: {fileID: 6044378260988789473, guid: d668176be075f5845975334fdfd5df26, type: 3}
+  description: Reinforced hose for van cooling and brakes.
+  color: {r: 0.15, g: 0.15, b: 0.18, a: 1}
+  slotsTaken: 1
+  category: 3
+  stackable: 1
+  maxStack: 5
+  isConsumable: 0
+  healAmount: 40
+  useTime: 2

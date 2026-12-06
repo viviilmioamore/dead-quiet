@@ -6,7 +6,9 @@ public enum ItemCategory
     Misc,
     Ammo,
     Medical,
-    CraftingMaterial
+    CraftingMaterial,
+    KeyPart,
+    Weapon
 }
 
 // One kind of item (bandage, ammo, scrap...). Create assets via:
@@ -15,8 +17,12 @@ public enum ItemCategory
 public class ItemData : ScriptableObject
 {
     public string displayName = "Item";
-    public Color color = Color.white;   // placeholder "icon" until we have real sprites
-    public int slotsTaken = 1;          // the van part will take 4 later (2x2)
+    [Tooltip("Sprite icon shown in inventory, storage, daily supplies, and tooltips")]
+    public Sprite icon;
+    [TextArea(1, 3), Tooltip("Short English description shown in tooltips")]
+    public string description = "";
+    public Color color = Color.white;   // legacy fallback tint
+    public int slotsTaken = 1;          // the van part takes 4 (2x2)
 
     [Header("Category")]
     public ItemCategory category = ItemCategory.Misc;
@@ -31,4 +37,8 @@ public class ItemData : ScriptableObject
     public bool isConsumable = false;
     public float healAmount = 40f;
     public float useTime = 2f;          // seconds to use it
+
+    /// <summary>True for weapons and quick-slot consumables that stay in the backpack on "Unload All".</summary>
+    public virtual bool IsQuickSlotOrWeapon =>
+        category == ItemCategory.Weapon || isConsumable;
 }

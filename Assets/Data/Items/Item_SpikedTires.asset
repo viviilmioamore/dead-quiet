@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7eb8f86e71062514fbcee14099ee14d5, type: 3}
+  m_Name: Item_SpikedTires
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  displayName: Spiked Tires
+  icon: {fileID: 1464486931631940469, guid: aa396ff59deee3446b6d4f8bf40d0e8a, type: 3}
+  description: 'Key part (2x2): armored off-road tires for the van.'
+  color: {r: 0.2, g: 0.2, b: 0.2, a: 1}
+  slotsTaken: 4
+  category: 4
+  stackable: 0
+  maxStack: 1
+  isConsumable: 0
+  healAmount: 40
+  useTime: 2

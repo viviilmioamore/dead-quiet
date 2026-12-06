@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caff48be35420bc48b9a449c7e8b6e75, type: 3}
+  m_Name: Light_SM_StaffBreather
+  m_EditorClassIdentifier: Assembly-CSharp::LightFlickerData
+  pattern: 0
+  lightColor: {r: 1, g: 0.76, b: 0.42, a: 1}
+  minIntensity: 0.46
+  maxIntensity: 0.54
+  outerRadius: 5.8
+  innerRadius: 0.45
+  shadowsEnabled: 1
+  shadowIntensity: 0.8
+  frequency: 6
+  glitchChance: 0.25
+  minStableDuration: 2
+  maxStableDuration: 6
+  minOutageDuration: 1.2
+  maxOutageDuration: 4
+  sparkVfxId: trap_electric_sparks
+  sparkCooldown: 1.8
+  humClip: {fileID: 0}
+  crackleClip: {fileID: 0}
+  humVolume: 0.05
+  crackleVolume: 0
+  audioMaxDistance: 9
+  humBaseFrequency: 110
+  priority: 3
+  cullDistance: 24

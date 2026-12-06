@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f69839f9fb2cfb4bbdcaa7fa9ee7143, type: 3}
+  m_Name: CharacterVisualData_Zombie
+  m_EditorClassIdentifier: Assembly-CSharp::CharacterVisualData
+  characterId: Zombie
+  targetHeightUnits: 1.35
+  colliderRadius: 0.34
+  sortingLayerName: Characters
+  sortingOrder: 4
+  pivotNormalized: {x: 0.5, y: 0.5}
+  canvasWidth: 1288
+  canvasHeight: 1104
+  idleOpaqueHeightPx: 740
+  calculatedPpu: 548

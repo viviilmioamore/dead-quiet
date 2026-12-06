@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Item_ScrapMetal
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Scrap Metal
+  icon: {fileID: 2570864844767721998, guid: cddffbbaa23763048b4ad935338ef6fe, type: 3}
+  description: Sheet metal used to patch van armor.
   color: {r: 0.55, g: 0.45, b: 0.35, a: 1}
   slotsTaken: 1
   category: 3

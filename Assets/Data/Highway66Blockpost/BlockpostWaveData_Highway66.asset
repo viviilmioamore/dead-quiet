@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dda29e9e6aa9b424e945cefcdad09e16, type: 3}
+  m_Name: BlockpostWaveData_Highway66
+  m_EditorClassIdentifier: Assembly-CSharp::BlockpostWaveData
+  waves:
+  - delaySeconds: 1.5
+    normalCount: 4
+    runnerCount: 2
+    armoredCount: 0
+    spawnInterval: 0.75
+  - delaySeconds: 13
+    normalCount: 4
+    runnerCount: 3
+    armoredCount: 0
+    spawnInterval: 0.65
+  - delaySeconds: 15
+    normalCount: 4
+    runnerCount: 3
+    armoredCount: 1
+    spawnInterval: 0.6
+  normalPrefab: {fileID: 1088377031822757187, guid: 6b13f53a0dfcdb74cacc2b08759799df, type: 3}
+  runnerPrefab: {fileID: 1104913379038346807, guid: e2d5eb3de57cf9047abe927a56189437, type: 3}
+  armoredPrefab: {fileID: 1542550523209696722, guid: 688d00455a90d9b4bac2e798d083c6cc, type: 3}
+  requiredKeycard: {fileID: 11400000, guid: a7c4e9b2f1d843609e5a2c7b4f81d305, type: 2}
+  generatorNoiseRadius: 42
+  sirenPulseRadius: 55
+  sirenPulseInterval: 5.5
+  generatorHoldDuration: 2
+  spikeStripDamage: 38
+  spikeStripHitCooldown: 0.85
+  spikeStripSlowMultiplier: 0.42
+  spikeStripNoiseRadius: 5
+  spotlightSweepSpeed: 48
+  spotlightSweepHalfAngle: 55
+  beaconRotationSpeed: 160
+  finishCameraPanDuration: 1.6
+  finishFadeDuration: 1.4
+  maxSimultaneousWaveZombies: 16

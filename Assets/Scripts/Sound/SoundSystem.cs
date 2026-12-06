@@ -13,6 +13,12 @@ public static class SoundSystem
     private static GameObject soundWavePrefab;
     private static SoundConfig soundConfig;
 
+    /// <summary>When true, Emit() creates nothing (the van is safe: its noises do not count).</summary>
+    public static bool Silenced;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetSilenced() { Silenced = false; }
+
     public static SoundConfig Config
     {
         get => soundConfig;
@@ -46,7 +52,7 @@ public static class SoundSystem
     /// </summary>
     public static void Emit(Vector2 position, float radius)
     {
-        if (radius <= 0.001f) return;
+        if (Silenced || radius <= 0.001f) return;
         SpawnVisual(position, radius);
     }
 

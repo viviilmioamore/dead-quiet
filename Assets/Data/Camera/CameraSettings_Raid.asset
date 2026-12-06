@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d18d552c4bd45b43945c4cac3dd76a5, type: 3}
+  m_Name: CameraSettings_Raid
+  m_EditorClassIdentifier: Assembly-CSharp::CameraSettings
+  sceneType: 0
+  defaultOrthographicSize: 6
+  minOrthographicSize: 5
+  maxOrthographicSize: 8
+  allowMouseWheelZoom: 1
+  zoomStep: 0.75
+  zoomSmoothSpeed: 10
+  followSmoothSpeed: 10
+  zOffset: -10
+  boundsPadding: 0
+  shakeBoundsOverflow: 0.25
+  backgroundColor: {r: 0.04, g: 0.04, b: 0.06, a: 1}

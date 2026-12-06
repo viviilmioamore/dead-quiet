@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510482c05727d8d4dac4493c3ded4210, type: 3}
+  m_Name: Note_AB_05_RoofSoldier
+  m_EditorClassIdentifier: Assembly-CSharp::NoteData
+  noteId: Note_AB_05_RoofSoldier
+  title: Soldier's Note (Roof)
+  body: "Barricaded the hatch, but I've lost too much blood. No chopper is coming.
+    Whoever finds this \u2014 take my 9mm and the Highway 66 gate keycard. Fix a
+    rig and get out of this city."
+  interactRange: 1.8
+  promptText: "Press [E] \u2014 Read Note"

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 663f49527b65f2d42848ffca9f1d14bc, type: 3}
+  m_Name: VisualDressingConfig_GasStation
+  m_EditorClassIdentifier: Assembly-CSharp::VisualDressingConfig
+  minAmbientIntensity: 0.1
+  ambientColor: {r: 0.62, g: 0.7, b: 0.84, a: 1}
+  interactiveTint: {r: 1, g: 0.96, b: 0.86, a: 1}
+  interactiveHaloColor: {r: 1, g: 0.8, b: 0.4, a: 0.22}
+  interactiveHaloScale: 1.45
+  tilemapSpritePpu: 288
+  edgeGrimeTint: {r: 0.28, g: 0.26, b: 0.24, a: 0.42}
+  asphaltBaseTint: {r: 0.76, g: 0.78, b: 0.82, a: 1}
+  canopyBaseTint: {r: 0.86, g: 0.87, b: 0.88, a: 1}
+  shopFloorTint: {r: 0.92, g: 0.94, b: 0.92, a: 1}
+  storeroomFloorTint: {r: 0.84, g: 0.82, b: 0.78, a: 1}
+  garageFloorTint: {r: 0.74, g: 0.75, b: 0.78, a: 1}
+  pitGrateTint: {r: 0.55, g: 0.57, b: 0.6, a: 1}

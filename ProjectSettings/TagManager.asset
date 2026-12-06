@@ -3,7 +3,10 @@
 --- !u!78 &1
 TagManager:
   serializedVersion: 3
-  tags: []
+  tags:
+  - Metal
+  - Wood
+  - Stone
   layers:
   - Default
   - TransparentFX
@@ -40,6 +43,24 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Floor
+    uniqueID: 1776489661
+    locked: 0
+  - name: Walls
+    uniqueID: 593505845
+    locked: 0
+  - name: Props
+    uniqueID: 831152181
+    locked: 0
+  - name: Items
+    uniqueID: 938831643
+    locked: 0
+  - name: Characters
+    uniqueID: 751597203
+    locked: 0
+  - name: Effects
+    uniqueID: 105482917
     locked: 0
   m_RenderingLayers:
   - Default

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 // A crate / cabinet. Hold E near it to search. Searching makes noise.
@@ -36,7 +36,15 @@ public class LootContainer : MonoBehaviour
 
     void Awake()
     {
-        if (table != null) contents.AddRange(table.items);
+        if (table != null)
+        {
+            foreach (ItemData item in table.items)
+            {
+                // Key parts are unique: do not spawn one the player already owns or has installed.
+                if (item != null && item.category == ItemCategory.KeyPart && PlayerStash.OwnsKeyPartItem(item)) continue;
+                contents.Add(item);
+            }
+        }
 
         spriteRenderer = GetComponent<SpriteRenderer>();
         if (spriteRenderer != null) originalColor = spriteRenderer.color;
@@ -95,7 +103,7 @@ public class LootContainer : MonoBehaviour
         int i = 0;
         while (i < contents.Count)
         {
-            if (inv.TryAdd(contents[i], true)) { contents.RemoveAt(i); picked++; }
+            if (inv.TryAdd(contents[i], true)) { PlayerInventory.RaiseLooted(contents[i]); contents.RemoveAt(i); picked++; }
             else i++; // does not fit, stays in the crate
         }
 
@@ -120,38 +128,33 @@ public class LootContainer : MonoBehaviour
         float dist = Vector2.Distance(transform.position, inv.transform.position);
         if (dist > interactRange) return;
 
+        float s = UIStyleHelper.Scale;
         Vector3 sp = Camera.main.WorldToScreenPoint(transform.position);
-        float x = sp.x;
-        float y = Screen.height - sp.y - 50f;
 
         if (searching)
         {
-            PlayerInventory.DrawProgressBar(new Rect(x - 50f, y, 100f, 12f), progress / searchTime);
+            float bw = 160f * s;
+            float bh = 18f * s;
+            float x = Mathf.Clamp(sp.x - bw * 0.5f, 12f, Screen.width - bw - 12f);
+            float y = Mathf.Clamp(Screen.height - sp.y - 56f * s, 12f, Screen.height - bh - 12f);
+            PlayerInventory.DrawProgressBar(new Rect(x, y, bw, bh), progress / searchTime);
         }
         else if (contents.Count == 0)
         {
-            GUI.Label(new Rect(x - 80f, y, 160f, 24f), "Empty");
+            UIStyleHelper.DrawWorldPrompt(transform.position, "Empty");
         }
         else
         {
-            // Show hint + item preview
-            GUI.Label(new Rect(x - 80f, y, 160f, 24f), "Hold E to search");
-
-            // Mini loot preview: list of item names below the hint
-            float previewY = y + 22f;
-            // Build a summary of item names with counts
             var summary = new Dictionary<string, int>();
             foreach (var item in contents)
             {
                 if (summary.ContainsKey(item.displayName)) summary[item.displayName]++;
                 else summary[item.displayName] = 1;
             }
+            var sb = new System.Text.StringBuilder("Hold [E] — Search");
             foreach (var kv in summary)
-            {
-                string line = kv.Value > 1 ? kv.Key + " x" + kv.Value : kv.Key;
-                GUI.Label(new Rect(x - 80f, previewY, 160f, 20f), "  " + line);
-                previewY += 18f;
-            }
+                sb.Append("\n• ").Append(kv.Value > 1 ? kv.Key + " ×" + kv.Value : kv.Key);
+            UIStyleHelper.DrawWorldPrompt(transform.position, sb.ToString(), 72f);
         }
     }
 

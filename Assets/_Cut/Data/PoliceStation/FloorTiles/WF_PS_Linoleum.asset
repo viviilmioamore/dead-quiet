@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c379da8fa3e37d4a8ba15bca6afbed2, type: 3}
+  m_Name: WF_PS_Linoleum
+  m_EditorClassIdentifier: Assembly-CSharp::WeightedFloorTile
+  variants:
+  - sprite: {fileID: 1987157805866671769, guid: 31902938f0a4aa54d8f01722bbbeceb6, type: 3}
+    weight: 4
+    tint: {r: 0.84, g: 0.82, b: 0.76, a: 1}
+    allowRandom90Rotation: 0
+  - sprite: {fileID: -2841769688470061684, guid: 44873a91b41d5bd47a98dad2f863e6cf, type: 3}
+    weight: 1.5
+    tint: {r: 0.8, g: 0.74, b: 0.66, a: 1}
+    allowRandom90Rotation: 0
+  seed: 802
+  colliderType: 0

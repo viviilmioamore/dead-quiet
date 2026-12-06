@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
@@ -40,6 +40,9 @@ public class PlayerWeapons : MonoBehaviour
     public int MagazineSize => weaponConfig != null ? weaponConfig.PistolMagazineSize : 12;
     public WeaponConfig Config => weaponConfig;
 
+    public event System.Action KnifeAttacked;
+    public event System.Action PistolShot;
+
     public string WeaponStatusText
     {
         get
@@ -70,6 +73,41 @@ public class PlayerWeapons : MonoBehaviour
             magazineAmmo = 12;
             reserveAmmo = 24;
             suppressorShotsRemaining = 10;
+        }
+    }
+
+    private void OnEnable()
+    {
+        PlayerInventory.ItemLooted += OnItemLooted;
+    }
+
+    private void OnDisable()
+    {
+        PlayerInventory.ItemLooted -= OnItemLooted;
+    }
+
+    private void OnItemLooted(ItemData item)
+    {
+        if (item == null) return;
+        string n = (item.name + " " + item.displayName).ToLowerInvariant();
+        if (n.Contains("pistol") || n.Contains("пистолет"))
+        {
+            int mag = weaponConfig != null ? weaponConfig.PistolMagazineSize : 12;
+            magazineAmmo = Mathf.Max(magazineAmmo, mag);
+            reserveAmmo += mag;
+            if (PlayerInventory.Instance != null)
+                PlayerInventory.Instance.Notify("9mm Pistol added to arsenal [2]");
+        }
+        else if (n.Contains("silencer") || n.Contains("suppressor") || n.Contains("глушитель"))
+        {
+            hasSuppressor = true;
+            suppressorShotsRemaining = weaponConfig != null ? weaponConfig.SuppressorDurability : 10;
+            if (PlayerInventory.Instance != null)
+                PlayerInventory.Instance.Notify("Suppressor fitted on 9mm Pistol [T]");
+        }
+        else if (item.category == ItemCategory.Ammo || n.Contains("ammo") || n.Contains("патрон"))
+        {
+            reserveAmmo += weaponConfig != null ? weaponConfig.PistolMagazineSize : 12;
         }
     }
 
@@ -190,10 +228,14 @@ public class PlayerWeapons : MonoBehaviour
         float backstabAngle = weaponConfig != null ? weaponConfig.BackstabAngle : 60f;
 
         nextAttackTime = Time.time + cooldown;
+        KnifeAttacked?.Invoke();
 
         SoundSystem.Emit(transform.position, noise);
 
         Vector2 facing = transform.up;
+        float facingAngle = Mathf.Atan2(facing.y, facing.x) * Mathf.Rad2Deg - 90f;
+        VFXManager.Instance.Play("melee_arc", (Vector2)transform.position + facing * 0.25f, facingAngle);
+
         Collider2D[] hits = Physics2D.OverlapCircleAll(transform.position, range, hitMask);
 
         foreach (var hit in hits)
@@ -214,7 +256,9 @@ public class PlayerWeapons : MonoBehaviour
             bool undetected = IsZombieUndetected(hit.transform);
 
             float finalDamage = (isBackstab && undetected) ? damage * backstabMult : damage;
-            health.TakeDamage(finalDamage);
+            VFXManager.Instance.Play("hit_blood", hit.transform.position, facingAngle);
+            VFXManager.Instance.SpawnBloodDecal(hit.transform.position);
+            health.TakeDamage(finalDamage, isBackstab);
             break; // One target per swing
         }
     }
@@ -254,6 +298,7 @@ public class PlayerWeapons : MonoBehaviour
 
         nextAttackTime = Time.time + fireRate;
         magazineAmmo--;
+        PistolShot?.Invoke();
 
         bool suppressed = hasSuppressor && suppressorShotsRemaining > 0;
         float noise = suppressed ? noiseSuppressed : noiseUnsuppressed;
@@ -277,6 +322,12 @@ public class PlayerWeapons : MonoBehaviour
         }
         aimDir.Normalize();
 
+        float aimAngle = Mathf.Atan2(aimDir.y, aimDir.x) * Mathf.Rad2Deg - 90f;
+        Vector2 muzzlePos = origin + aimDir * 0.55f;
+        VFXManager.Instance.Play(suppressed ? "muzzle_suppressed" : "muzzle_pistol", muzzlePos, aimAngle);
+        VFXManager.Instance.Play("shell_pistol", origin + aimDir * 0.25f, aimAngle);
+
+        Vector2 tracerEnd = origin + aimDir * range;
         RaycastHit2D[] hits = Physics2D.RaycastAll(origin, aimDir, range, hitMask);
         foreach (var hit in hits)
         {
@@ -290,19 +341,36 @@ public class PlayerWeapons : MonoBehaviour
 
             if (health != null)
             {
+                tracerEnd = hit.point;
+                VFXManager.Instance.PlayTracer("tracer_bullet", muzzlePos, tracerEnd);
+                VFXManager.Instance.Play("hit_blood", hit.point, aimAngle + 180f);
+                VFXManager.Instance.SpawnBloodDecal(hit.point);
                 health.TakeDamage(damage);
                 Debug.DrawLine(origin, hit.point, Color.yellow, 0.15f);
                 return;
             }
 
-            // Hit a solid obstacle (wall) — stop the bullet
+            // Hit a solid obstacle (wall, falling shelf, or explosive canister) — stop the bullet
             if (!hit.collider.isTrigger)
             {
+                tracerEnd = hit.point;
+                VFXManager.Instance.PlayTracer("tracer_bullet", muzzlePos, tracerEnd);
+                VFXManager.Instance.PlaySurfaceHit(hit.collider, hit.point, hit.normal);
+
+                FallingShelfTrap shelf = hit.collider.GetComponent<FallingShelfTrap>();
+                if (shelf == null) shelf = hit.collider.GetComponentInParent<FallingShelfTrap>();
+                if (shelf != null) shelf.TriggerFall();
+
+                ExplosiveCanisterTrap canister = hit.collider.GetComponent<ExplosiveCanisterTrap>();
+                if (canister == null) canister = hit.collider.GetComponentInParent<ExplosiveCanisterTrap>();
+                if (canister != null) canister.Detonate();
+
                 Debug.DrawLine(origin, hit.point, Color.gray, 0.15f);
                 return;
             }
         }
 
+        VFXManager.Instance.PlayTracer("tracer_bullet", muzzlePos, tracerEnd);
         Debug.DrawRay(origin, aimDir * range, Color.yellow, 0.1f);
     }
 

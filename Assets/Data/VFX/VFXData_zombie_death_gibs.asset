@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3e8d96deb9486f458a3ca2280f8ebb6, type: 3}
+  m_Name: VFXData_zombie_death_gibs
+  m_EditorClassIdentifier: Assembly-CSharp::VFXData
+  id: zombie_death_gibs
+  prefab: {fileID: 0}
+  kind: 0
+  duration: 0.55
+  scale: 1.15
+  color: {r: 0.65, g: 0.06, b: 0.06, a: 1}
+  secondaryColor: {r: 0.35, g: 0.04, b: 0.04, a: 1}
+  particleCount: 5
+  particleSpeedMin: 1.6
+  particleSpeedMax: 3.8
+  particleSizeMin: 0.14
+  particleSizeMax: 0.24
+  spreadAngle: 360
+  gravity: 0
+  useShardShape: 1
+  useLight: 0
+  lightIntensity: 1.2
+  lightRadius: 4.5
+  lightDuration: 0.05
+  lightColor: {r: 1, g: 0.85, b: 0.45, a: 1}
+  soundClip: {fileID: 0}
+  soundVolume: 0.36
+  synthFrequency: 110
+  synthDuration: 0.14
+  synthNoiseMix: 0.7
+  cameraShakeStrength: 0
+  cameraShakeDuration: 0.12

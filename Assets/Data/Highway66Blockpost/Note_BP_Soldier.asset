@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510482c05727d8d4dac4493c3ded4210, type: 3}
+  m_Name: Note_BP_Soldier
+  m_EditorClassIdentifier: Assembly-CSharp::NoteData
+  noteId: bp_soldier_orders
+  title: Checkpoint 66 - Final Orders
+  body: 'Evacuation collapsed at 03:00. The boom gate stays locked until the keycard
+    is verified and the backup generator is online.
+
+
+    WARNING: Starting the generator
+    trips the perimeter siren. Do not pull the switch unless your escape vehicle
+    is fueled and ready.'
+  interactRange: 2
+  promptText: Press [E] - Read Soldier Note

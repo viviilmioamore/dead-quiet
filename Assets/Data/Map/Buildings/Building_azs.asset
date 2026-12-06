@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a8488dc5a7180645adad5136b5ab0c5, type: 3}
+  m_Name: Building_azs
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingData
+  id: azs
+  displayName: Gas Station
+  difficulty: Tutorial
+  district: Parking Lot
+  mapPosition: {x: 0.15, y: 0.28}
+  icon: {fileID: 21300000, guid: 3119d919feaff194d801bd21e1e02b2e, type: 3}
+  sheetPosition: {x: 0.39, y: 0.54}
+  dangerLevel: 1
+  unlockVisibilityLevel: 0
+  fuelCost: 0
+  raidSceneName: GasStation
+  mainGoal: {fileID: 11400000, guid: 58b0a68d5ba6e504f85140a97031f280, type: 2}
+  intel: 'Quiet site for a first run.
+
+    Watch for a can tripwire near the entrance.'
+  revealsBuildingIds: []

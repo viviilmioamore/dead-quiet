@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 233ce03b3bd879948bfa8af6e3993ab2, type: 3}
+  m_Name: TrapData_WH_Alarm
+  m_EditorClassIdentifier: Assembly-CSharp::TrapData
+  displayName: "\u0421\u0438\u0433\u043D\u0430\u043B\u0438\u0437\u0430\u0446\u0438\u044F
+    \u0442\u0435\u0440\u043C\u0438\u043D\u0430\u043B\u0430"
+  noiseRadius: 35
+  damage: 0
+  firedMessage: "\u0421\u0420\u0410\u0411\u041E\u0422\u0410\u041B\u0410 \u0421\u0418\u0413\u041D\u0410\u041B\u0418\u0417\u0410\u0426\u0418\u042F
+    \u0422\u0415\u0420\u041C\u0418\u041D\u0410\u041B\u0410! (35 \u043C)"
+  emitAtPlayer: 0
+  crouchSafe: 0
+  triggerOnce: 1
+  repeatWhileMoving: 0
+  repeatInterval: 0.6
+  rearmDelay: 1.5
+  canBeDisarmed: 1
+  disarmItem: {fileID: 11400000, guid: 32d29204de7570349b556a7d98b528e1, type: 2}
+  consumeDisarmItem: 1
+  disarmHoldTime: 2
+  disarmRange: 1.8
+  idleColor: {r: 0.95, g: 0.25, b: 0.2, a: 0.65}
+  firedColor: {r: 1, g: 0.15, b: 0.1, a: 0.9}
+  disarmedColor: {r: 0.25, g: 0.75, b: 0.35, a: 0.45}
+  pushPrompt: "[E] \u0422\u043E\u043B\u043A\u043D\u0443\u0442\u044C \u0441\u0442\u0435\u043B\u043B\u0430\u0436"
+  zombieDamage: 150
+  fallDistance: 2
+  fallDuration: 0.22
+  gunshotMinSoundRadius: 7
+  gunshotTriggerDistance: 4.5
+  crushZoneSize: {x: 5.5, y: 2.2}
+  lampOnDuration: 3.5
+  lampOffDuration: 2.5
+  lampFlickerDuration: 0.6
+  lampOnIntensity: 0.75
+  lampOffIntensity: 0
+  lampOuterRadius: 7.5
+  lampColor: {r: 0.75, g: 0.9, b: 1, a: 1}
+  slipSpeed: 0
+  slipDuration: 0
+  leverZombieTriggerRadius: 0.75
+  explosionRadius: 3
+  explosionDamagePlayer: 35
+  explosionDamageZombie: 120
+  fireDuration: 7
+  fireRadius: 2.6
+  fireTickInterval: 0.5
+  fireDamagePerTickPlayer: 8
+  fireDamagePerTickZombie: 20
+  fireColor: {r: 1, g: 0.42, b: 0.08, a: 0.65}
+  keyItem: {fileID: 0}
+  keyUnlockTime: 0.5
+  consumeKey: 0
+  allowForceBreak: 0
+  forceBreakHoldTime: 2.4
+  forceBreakNoiseRadius: 14
+  crowbarItem: {fileID: 0}
+  crowbarBreakHoldTime: 1.4
+  crowbarBreakNoiseRadius: 8
+  slamDelay: 0.35
+  holeDustInterval: 3.2
+  swingAmplitude: 4.5
+  swingPeriod: 4.4
+  swingHitRadius: 1.35
+  swingHitCooldown: 1.1
+  cranePauseSeconds: 1.6
+  craneDropNoiseRadius: 25
+  craneDropCrushRadius: 3.6
+  railcarSpeed: 14
+  railcarWarningDelay: 2.2
+  railcarTriggerRadius: 11
+  vfxId: trap_electric_sparks

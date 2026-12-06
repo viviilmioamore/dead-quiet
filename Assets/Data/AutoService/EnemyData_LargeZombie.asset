@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5510a8db09278a4590292f3a11a3be0, type: 3}
+  m_Name: EnemyData_LargeZombie
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  moveSpeedPatrol: 1.1
+  moveSpeedChase: 2.6
+  visionConeAngle: 85
+  visionRange: 7.5
+  loudSoundThreshold: 12
+  screamRadius: 6
+  searchDuration: 6
+  waypointPauseTime: 1
+  suspiciousWaitTime: 2
+  lostSightTimeout: 1
+  maxHealth: 220
+  attackDamage: 40
+  attackRange: 0.95
+  attackCooldown: 1.25
+  footstepNoiseRadius: 5
+  footstepInterval: 0.85
+  visualScale: 1.35
+  tintColor: {r: 0.85, g: 0.45, b: 0.4, a: 1}

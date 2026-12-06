@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40f5082dcfd413a4fbb5e991b4bf0dd4, type: 3}
+  m_Name: RoofViewpointData_ApartmentBlock
+  m_EditorClassIdentifier: Assembly-CSharp::RoofViewpointData
+  sourceBuilding: {fileID: 11400000, guid: 80aa96c11ed1f0f45a096fa713ad9e62, type: 2}
+  interactRange: 2.2
+  scoutHoldTime: 1.4
+  promptText: "Hold [E] \u2014 Scout surroundings from roof"
+  completedMessage: New sites spotted from the roof! Return to the van to mark them
+    on the map.
+  alreadyUsedPrompt: Area already scouted (return to van)

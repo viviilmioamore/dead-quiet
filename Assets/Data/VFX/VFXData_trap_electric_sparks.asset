@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3e8d96deb9486f458a3ca2280f8ebb6, type: 3}
+  m_Name: VFXData_trap_electric_sparks
+  m_EditorClassIdentifier: Assembly-CSharp::VFXData
+  id: trap_electric_sparks
+  prefab: {fileID: 0}
+  kind: 0
+  duration: 0.42
+  scale: 1.1
+  color: {r: 0.55, g: 0.9, b: 1, a: 1}
+  secondaryColor: {r: 1, g: 0.92, b: 0.35, a: 1}
+  particleCount: 16
+  particleSpeedMin: 2
+  particleSpeedMax: 5.5
+  particleSizeMin: 0.05
+  particleSizeMax: 0.12
+  spreadAngle: 360
+  gravity: 0
+  useShardShape: 1
+  useLight: 1
+  lightIntensity: 1.3
+  lightRadius: 4.2
+  lightDuration: 0.08
+  lightColor: {r: 0.65, g: 0.9, b: 1, a: 1}
+  soundClip: {fileID: 0}
+  soundVolume: 0.38
+  synthFrequency: 880
+  synthDuration: 0.14
+  synthNoiseMix: 0.55
+  cameraShakeStrength: 0
+  cameraShakeDuration: 0.12

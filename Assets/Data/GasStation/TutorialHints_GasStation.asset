@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff88480a9f91cf142bc3c9cebfe7e4ec, type: 3}
+  m_Name: TutorialHints_GasStation
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialHintData
+  hints:
+  - id: crate
+    text: 'Crates & lockers: hold [E] to search. Searching makes noise.'
+    seconds: 5
+    requiresItem: {fileID: 0}
+  - id: bottle
+    text: 'Throw: aim with mouse and press [G]. Bottles distract zombies on impact.'
+    seconds: 6
+    requiresItem: {fileID: 11400000, guid: ecd08e9b720f46b4793875e2f9aea85a, type: 2}
+  - id: noise
+    text: Sound rings show your noise radius. Sprint is loud; crouch is silent.
+    seconds: 6
+    requiresItem: {fileID: 0}
+  - id: crouch
+    text: 'Crouch: [Ctrl] or [C]. Silent movement lets you cross tripwires and glass.'
+    seconds: 6
+    requiresItem: {fileID: 0}
+  gapSeconds: 0.6
+  fontSize: 20

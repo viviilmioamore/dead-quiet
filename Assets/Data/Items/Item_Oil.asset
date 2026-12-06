@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7eb8f86e71062514fbcee14099ee14d5, type: 3}
+  m_Name: Item_Oil
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  displayName: Motor Oil
+  icon: {fileID: -2881365016237652102, guid: b5e8ce49c11861f4ca6ca8229b5d8fc4, type: 3}
+  description: Motor oil for van engine repair.
+  color: {r: 0.2, g: 0.18, b: 0.12, a: 1}
+  slotsTaken: 1
+  category: 3
+  stackable: 1
+  maxStack: 5
+  isConsumable: 0
+  healAmount: 40
+  useTime: 2

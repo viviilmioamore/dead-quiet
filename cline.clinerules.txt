@@ -1,0 +1,18 @@
+# Dead Quiet — Unity 2D project rules
+
+Read GEMINI.md and Docs/GDD.md first. They are binding.
+
+## Before ANY change
+- Use list_files / search_files to check if a file or class already exists. Never create a second version of an existing class or file. Edit the existing one.
+- Read a file right before editing it. Edit with search/replace blocks copied from the fresh read. Never use line numbers.
+- One class per file, file name = class name. Duplicate class names break the build.
+
+## Style
+- Do not explain plans. Do not retell what you read. Max 3 sentences before acting.
+- Do only what the request says. No extra features, no refactors, no new files "just in case".
+- Prefer the smallest possible edit.
+
+## Done means
+- After changes, check the Unity console. Fix all errors before saying done.
+- If you cannot see the console, say so and ask me to paste it. Do not claim it compiles.
+- Final answer: what changed (file names), what to test by hand. In Russian, simple words.

@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Item_DuctTape
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Duct Tape
+  icon: {fileID: 8368700331525231443, guid: 0cf52cb726f392848b8e56bb8a71d675, type: 3}
+  description: Reinforced tape for makeshift gear and suppressors.
   color: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   slotsTaken: 1
   category: 3

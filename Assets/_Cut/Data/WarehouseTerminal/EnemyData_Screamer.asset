@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5510a8db09278a4590292f3a11a3be0, type: 3}
+  m_Name: EnemyData_Screamer
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  moveSpeedPatrol: 1.6
+  moveSpeedChase: 3.8
+  visionConeAngle: 115
+  visionRange: 10.5
+  loudSoundThreshold: 9
+  screamRadius: 22
+  searchDuration: 6
+  waypointPauseTime: 1
+  suspiciousWaitTime: 2
+  lostSightTimeout: 1
+  maxHealth: 80
+  attackDamage: 18
+  attackRange: 0.8
+  attackCooldown: 1
+  footstepNoiseRadius: 0
+  footstepInterval: 0.85
+  visualScale: 0.96
+  tintColor: {r: 0.82, g: 0.95, b: 0.45, a: 1}
+  startsPerchedOnScaffolding: 0
+  jumpDownDuration: 0.28
+  jumpDownNoiseRadius: 10
+  jumpDownDistance: 1.6
+  hasFlashlight: 0
+  flashlightRange: 11
+  flashlightAngle: 46
+  flashlightColor: {r: 1, g: 0.93, b: 0.72, a: 1}
+  flashlightIntensity: 1.35

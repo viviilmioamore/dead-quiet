@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a8488dc5a7180645adad5136b5ab0c5, type: 3}
+  m_Name: Building_market
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingData
+  id: market
+  displayName: Supermarket
+  difficulty: Low
+  district: Parking Lot
+  mapPosition: {x: 0.33, y: 0.15}
+  icon: {fileID: 0}
+  sheetPosition: {x: 0.58, y: 0.72}
+  dangerLevel: 1
+  unlockVisibilityLevel: 0
+  fuelCost: 0
+  raidSceneName: Supermarket
+  mainGoal: {fileID: 11400000, guid: 73a094e9d2ae2eb4bb1e51cc7af33e96, type: 2}
+  intel: 'Tight aisles and plenty of cover.
+
+    Storage door is wired to an alarm.'
+  revealsBuildingIds: []

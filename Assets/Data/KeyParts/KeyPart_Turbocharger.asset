@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11cf040c5040323479bbafe4267c0c4f, type: 3}
+  m_Name: KeyPart_Turbocharger
+  m_EditorClassIdentifier: Assembly-CSharp::KeyPartData
+  displayName: Turbocharger
+  readinessPercent: 25
+  item: {fileID: 11400000, guid: 78ecd76e14bf83b49b1494f824c34a2b, type: 2}

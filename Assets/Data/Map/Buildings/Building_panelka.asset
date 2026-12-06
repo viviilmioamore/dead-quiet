@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a8488dc5a7180645adad5136b5ab0c5, type: 3}
+  m_Name: Building_panelka
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingData
+  id: panelka
+  displayName: Apartment Block
+  difficulty: Low-Medium
+  district: Residential
+  mapPosition: {x: 0.62, y: 0.3}
+  icon: {fileID: 0}
+  sheetPosition: {x: 0.44, y: 0.54}
+  dangerLevel: 2
+  unlockVisibilityLevel: 1
+  fuelCost: 1
+  raidSceneName: ApartmentBlock
+  mainGoal: {fileID: 11400000, guid: a7c4e9b2f1d843609e5a2c7b4f81d305, type: 2}
+  intel: 'Multi-floor block, broken stairs, locked flats.
+
+    Military distress
+    gear spotted on the roof.'
+  revealsBuildingIds:
+  - hospital

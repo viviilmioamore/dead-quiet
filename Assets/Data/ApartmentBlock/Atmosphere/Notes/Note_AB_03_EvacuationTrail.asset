@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510482c05727d8d4dac4493c3ded4210, type: 3}
+  m_Name: Note_AB_03_EvacuationTrail
+  m_EditorClassIdentifier: Assembly-CSharp::NoteData
+  noteId: Note_AB_03_EvacuationTrail
+  title: Log from Apt. 301
+  body: "Power keeps flickering, TV static won't shut off. Elevator jammed with the
+    shaft doors open \u2014 don't step into the dark. If cornered, use the shaft
+    rungs or fire escape."
+  interactRange: 1.8
+  promptText: "Press [E] \u2014 Read Note"

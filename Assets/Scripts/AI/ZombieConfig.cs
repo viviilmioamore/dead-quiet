@@ -52,6 +52,13 @@ public class ZombieConfig : ScriptableObject
     [Tooltip("Cooldown between attacks in seconds (1 second)")]
     [SerializeField] private float attackCooldown = 1f;
 
+    [Header("Footstep Noise (0 = silent)")]
+    [Tooltip("SoundWave radius emitted per heavy footstep while moving (0 = silent)")]
+    [SerializeField] private float footstepNoiseRadius = 0f;
+
+    [Tooltip("Seconds between heavy footsteps while moving")]
+    [SerializeField] private float footstepInterval = 0.85f;
+
     public float MoveSpeedPatrol => moveSpeedPatrol;
     public float MoveSpeedChase => moveSpeedChase;
     public float VisionConeAngle => visionConeAngle;
@@ -66,4 +73,6 @@ public class ZombieConfig : ScriptableObject
     public float AttackDamage => attackDamage;
     public float AttackRange => attackRange;
     public float AttackCooldown => attackCooldown;
+    public float FootstepNoiseRadius => footstepNoiseRadius;
+    public float FootstepInterval => footstepInterval;
 }

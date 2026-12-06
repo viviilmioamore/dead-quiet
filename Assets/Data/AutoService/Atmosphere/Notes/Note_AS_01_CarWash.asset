@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 510482c05727d8d4dac4493c3ded4210, type: 3}
+  m_Name: Note_AS_01_CarWash
+  m_EditorClassIdentifier: Assembly-CSharp::NoteData
+  noteId: Note_AS_01_CarWash
+  title: Car Wash Notice
+  body: "Pump is leaking, floor is slick \u2014 the dead in the bay hear every splash.\nYou
+    can slip through the wash into the office quietly."
+  interactRange: 1.7
+  promptText: "Press [E] \u2014 Read Note"

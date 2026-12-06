@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b5cf55c64d9ddd46b51fe0267c3f2d6, type: 3}
+  m_Name: VanInteriorConfig
+  m_EditorClassIdentifier: Assembly-CSharp::VanInteriorConfig
+  vanHeight: 9
+  wallThickness: 0.5
+  partitionThickness: 0.3
+  doorwayHeight: 3
+  doorwayCenterY: -1.5
+  zones:
+  - name: Cabin
+    width: 6
+    floorColor: {r: 0.3, g: 0.26, b: 0.22, a: 1}
+  - name: Workshop
+    width: 12
+    floorColor: {r: 0.34, g: 0.29, b: 0.24, a: 1}
+  - name: Cargo Bay
+    width: 14
+    floorColor: {r: 0.28, g: 0.25, b: 0.22, a: 1}
+  props:
+  - label: Driver Seat (Map)
+    zone: 0
+    position: {x: -0.5, y: 0.8}
+    size: {x: 1.8, y: 1.8}
+    color: {r: 0.3, g: 0.34, b: 0.4, a: 1}
+    kind: 5
+  - label: Repair Stand
+    zone: 1
+    position: {x: -2.6, y: 2.6}
+    size: {x: 3.4, y: 2.2}
+    color: {r: 0.45, g: 0.33, b: 0.2, a: 1}
+    kind: 3
+  - label: Workbench
+    zone: 1
+    position: {x: 3.4, y: 3.5}
+    size: {x: 3.6, y: 1.2}
+    color: {r: 0.5, g: 0.38, b: 0.22, a: 1}
+    kind: 0
+  - label: Bunk & Stove
+    zone: 1
+    position: {x: -4.1, y: -2.6}
+    size: {x: 2.2, y: 3.6}
+    color: {r: 0.38, g: 0.3, b: 0.28, a: 1}
+    kind: 0
+  - label: Repair Board
+    zone: 1
+    position: {x: 1, y: 4.15}
+    size: {x: 2.2, y: 0.4}
+    color: {r: 0.55, g: 0.5, b: 0.36, a: 1}
+    kind: 4
+  - label: Storage Racks
+    zone: 2
+    position: {x: -3.5, y: 3.6}
+    size: {x: 5.5, y: 1.3}
+    color: {r: 0.42, g: 0.34, b: 0.24, a: 1}
+    kind: 1
+  - label: Safe Chest
+    zone: 2
+    position: {x: 3.2, y: 3.5}
+    size: {x: 1.6, y: 1.6}
+    color: {r: 0.25, g: 0.3, b: 0.28, a: 1}
+    kind: 0
+  - label: Weapon Rack
+    zone: 2
+    position: {x: 6.2, y: 0.5}
+    size: {x: 0.9, y: 3}
+    color: {r: 0.3, g: 0.27, b: 0.25, a: 1}
+    kind: 0
+  - label: Fuel Canisters
+    zone: 2
+    position: {x: 5.4, y: -3.4}
+    size: {x: 2, y: 1.2}
+    color: {r: 0.55, g: 0.2, b: 0.14, a: 1}
+    kind: 0
+  - label: Rear Door
+    zone: 2
+    position: {x: -3, y: 0}
+    size: {x: 2.6, y: 0.5}
+    color: {r: 0.5, g: 0.36, b: 0.16, a: 1}
+    kind: 2
+  lamps:
+  - zone: 0
+    position: {x: 0, y: 0}
+  - zone: 1
+    position: {x: -3, y: 0}
+  - zone: 1
+    position: {x: 3, y: 0}
+  - zone: 2
+    position: {x: -3.5, y: 0}
+  - zone: 2
+    position: {x: 3.5, y: 0}
+  dashboardZone: 0
+  dashboardPosition: {x: 0, y: 4.1}
+  spawnZone: 2
+  spawnPosition: {x: -3, y: -2.2}
+  playerRadius: 0.35
+  cameraSize: 6.5
+  cameraMinZoom: 4
+  cameraMaxZoom: 14
+  lampColor: {r: 1, g: 0.62, b: 0.22, a: 1}
+  lampIntensity: 1.35
+  lampOuterRadius: 7.5
+  lampInnerRadius: 0.6
+  lampFalloff: 0.55
+  lampFlicker: 0.08
+  lampFlickerSpeed: 1.5
+  lampFixtureSize: 0.35
+  ambientColor: {r: 0.55, g: 0.38, b: 0.26, a: 1}
+  ambientIntensity: 0.32
+  cameraBackground: {r: 0.03, g: 0.025, b: 0.02, a: 1}
+  electricsSystemIndex: 0
+  unpoweredLampMultiplier: 0.35
+  poweredLampColor: {r: 1, g: 0.88, b: 0.65, a: 1}
+  poweredLampIntensity: 1.85
+  poweredAmbientIntensity: 0.52
+  installedBatteryColor: {r: 0.24, g: 0.5, b: 0.92, a: 1}
+  installedBatteryOffset: {x: -0.85, y: 0.35}
+  installedBatterySize: {x: 0.75, y: 0.52}
+  engineSystemIndex: 1
+  installedEngineColor: {r: 0.55, g: 0.58, b: 0.64, a: 1}
+  installedTurboColor: {r: 0.85, g: 0.42, b: 0.16, a: 1}
+  installedEngineOffset: {x: 0.75, y: 0.25}
+  installedEngineSize: {x: 1.05, y: 0.72}
+  engineIdleVibrationAmplitude: 0.025
+  engineIdleVibrationSpeed: 28
+  engineRunningLightColor: {r: 1, g: 0.68, b: 0.2, a: 1}
+  armorSystemIndex: 2
+  installedArmorOffset: {x: 0, y: -0.45}
+  installedArmorSize: {x: 1.1, y: 0.75}
+  armorPlateTint: {r: 0.78, g: 0.82, b: 0.86, a: 1}
+  weldingDuration: 0.85
+  weldingBurstCount: 4
+  windowGrateSprite: {fileID: 1651631745754828558, guid: d4a31325a28ae024989769a5c93cc8c3, type: 3}
+  armorPlateSprite: {fileID: 5403417775442712211, guid: 23e598236cdb5a844b5d134e46ad08be, type: 3}
+  weldingKitSprite: {fileID: -1620710418887926015, guid: 5d6f636d7aed2fa47ae00217c0216f20, type: 3}
+  suspensionSystemIndex: 3
+  installedWheelsOffset: {x: 0, y: 0.45}
+  spikedWheelSprite: {fileID: 7764812614389246295, guid: b194698770363a84dac4e452eab78972, type: 3}
+  sparkColor: {r: 1, g: 0.82, b: 0.22, a: 1}
+  sparkCount: 20
+  sparkSpeed: 3.5
+  sparkLifetime: 0.45
+  installSoundDuration: 0.28
+  installSoundFrequency: 480
+  installSoundVolume: 0.45
+  wallMetalColor: {r: 0.3, g: 0.28, b: 0.27, a: 1}
+  partitionColor: {r: 0.34, g: 0.31, b: 0.28, a: 1}
+  tinColors:
+  - {r: 0.52, g: 0.49, b: 0.43, a: 1}
+  - {r: 0.46, g: 0.42, b: 0.37, a: 1}
+  - {r: 0.4, g: 0.3, b: 0.22, a: 1}
+  seamColor: {r: 0.12, g: 0.1, b: 0.09, a: 1}
+  tinPanelWidth: 1.9
+  decorSeed: 7
+  rustPatchCount: 28
+  oilPuddleCount: 5
+  rustColor: {r: 0.5, g: 0.25, b: 0.12, a: 0.55}
+  oilColor: {r: 0.04, g: 0.04, b: 0.05, a: 0.75}
+  floorSeamSpacing: 2
+  interactRange: 1.3
+  highlightColor: {r: 1, g: 0.78, b: 0.3, a: 0.55}
+  highlightPadding: 0.25
+  iconBackgroundColor: {r: 1, g: 0.78, b: 0.3, a: 1}
+  iconTextColor: {r: 0.08, g: 0.06, b: 0.04, a: 1}
+  iconSize: 0.6
+  iconOffset: 0.55
+  squareSprite: {fileID: 21300000, guid: 8601521d1ce38bb40a73983158504101, type: 3}
+  circleSprite: {fileID: -2413806693520163455, guid: ded0039cc74201f42a247c916c1508f5, type: 3}
+  floorOrder: 0
+  decorOrder: 1
+  wallOrder: 3
+  propOrder: 4
+  iconOrder: 30

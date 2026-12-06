@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7eb8f86e71062514fbcee14099ee14d5, type: 3}
+  m_Name: Item_FuelCanister
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  displayName: Fuel Canister
+  icon: {fileID: -5065415940744016057, guid: fc2377031f6c22143b91de6700ceb165, type: 3}
+  description: Gasoline canister for van trips and the finale.
+  color: {r: 0.75, g: 0.2, b: 0.12, a: 1}
+  slotsTaken: 1
+  category: 0
+  stackable: 1
+  maxStack: 3
+  isConsumable: 0
+  healAmount: 40
+  useTime: 2

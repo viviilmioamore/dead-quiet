@@ -1,0 +1,106 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16241556d9ce9eb4681a55f8f05e5aab, type: 3}
+  m_Name: MapVisualConfig
+  m_EditorClassIdentifier: Assembly-CSharp::MapVisualConfig
+  boardSprite: {fileID: 21300000, guid: 65cfe24464bf28745b1c5f951cccce58, type: 3}
+  sheets:
+  - {fileID: 11400000, guid: 73ea7bda62f60344086dde88039771a6, type: 2}
+  - {fileID: 11400000, guid: b0bd17b9a31299246b77841e76b9feeb, type: 2}
+  - {fileID: 11400000, guid: e48ab1887d3f4d4419c65b4b315341b4, type: 2}
+  - {fileID: 11400000, guid: 9ef778d254d599f459911749b48a47a1, type: 2}
+  defaultBuildingIcon: {fileID: 21300000, guid: 09022d07e6d52c348b49a7960b5a80de, type: 3}
+  vanMarkerSprite: {fileID: 21300000, guid: 964b0e55ed5ee814ea6666f6fb72576b, type: 3}
+  questionMarkSprite: {fileID: 0}
+  pinRedSprite: {fileID: 21300000, guid: c3b10118c8ebb2d4da0995090467b785, type: 3}
+  pinYellowSprite: {fileID: 21300000, guid: 9eb5548991468b94dbf50165f34b482c, type: 3}
+  pinBlueSprite: {fileID: 21300000, guid: c4dc7a285661f4445817315970cc4d9c, type: 3}
+  stampDoneSprite: {fileID: 21300000, guid: 0a73f810d9e020f43aa4426b5c13522a, type: 3}
+  lockSprite: {fileID: 21300000, guid: 903b69d424dae0344a2865c561798c58, type: 3}
+  skull1Sprite: {fileID: 21300000, guid: e422f3804952afa449009f46d726fbf7, type: 3}
+  skull2Sprite: {fileID: 21300000, guid: 811bc35b4e6e8274caa8847f1f0d840b, type: 3}
+  skull3Sprite: {fileID: 21300000, guid: 68737b695c375b54bb96844f21e70481, type: 3}
+  fuelIconSprite: {fileID: 21300000, guid: 3119d919feaff194d801bd21e1e02b2e, type: 3}
+  markCircleSprite: {fileID: 21300000, guid: 43c0fea681956a14995b68802dd10db4, type: 3}
+  tapeStripSprite: {fileID: 0}
+  cardBackgroundSprite: {fileID: 21300000, guid: 2fbcbb0361cc1be4493ed2e28184bebe, type: 3}
+  buttonPlateSprite: {fileID: 21300000, guid: 17f4cbbc18e04214983a70767b82013b, type: 3}
+  closeButtonSprite: {fileID: 21300000, guid: a177ef698cadb0944b7e683fa6b3f219, type: 3}
+  gaugeFrameSprite: {fileID: 21300000, guid: 0263a2b3bd2cd9f42a8978604c2a7dda, type: 3}
+  topBarPlateSprite: {fileID: 21300000, guid: bfeec1aa646670d4785bab524a697a3d, type: 3}
+  rightColumnWidthShare: 0.28
+  topBarHeight: 88
+  boardPadding: 18
+  vanSheetPosition: {x: 0.27, y: 0.32}
+  buildingIconSize: 74
+  vanIconSize: 68
+  pinSize: 56
+  skullHeight: 26
+  stampSize: 46
+  lockSize: 48
+  fuelCardIconSize: 36
+  hoverScale: 1.1
+  hoverSmoothSpeed: 14
+  availablePulseSpeed: 2.4
+  availablePulseAmplitude: 0.045
+  hoverHighlightTint: {r: 1, g: 0.96, b: 0.84, a: 1}
+  visitedIconTint: {r: 0.62, g: 0.6, b: 0.56, a: 0.86}
+  lockedIconTint: {r: 0.55, g: 0.55, b: 0.55, a: 0.9}
+  lockedSheetColor: {r: 0.08, g: 0.07, b: 0.06, a: 0.62}
+  lockedQuestionColor: {r: 0.92, g: 0.85, b: 0.68, a: 0.88}
+  lockedPulseSpeed: 2
+  lockedPulseMinAlpha: 0.48
+  lockedPulseMaxAlpha: 0.88
+  revealStartDelay: 0.12
+  sheetDropDuration: 0.55
+  sheetDropStartScale: 1.25
+  sheetDropOvershootScale: 0.96
+  sheetDropAngleOffset: 9
+  tapeAppearDuration: 0.22
+  screenShakeDuration: 0.22
+  screenShakeMagnitude: 8
+  iconPopInterval: 0.15
+  iconPopDuration: 0.2
+  tapeColor: {r: 0.88, g: 0.81, b: 0.64, a: 0.82}
+  sheetShadowColor: {r: 0, g: 0, b: 0, a: 0.42}
+  sheetShadowOffset: {x: 10, y: -12}
+  paperRustleClip: {fileID: 0}
+  paperRustleVolume: 0.45
+  routeThreadColor: {r: 0.82, g: 0.16, b: 0.14, a: 0.96}
+  routeThreadShadowColor: {r: 0.05, g: 0.02, b: 0.02, a: 0.45}
+  routeThreadThickness: 5
+  routeThreadSag: 36
+  routeThreadDrawDuration: 0.42
+  routeThreadSegments: 24
+  lampOverlayColor: {r: 1, g: 0.84, b: 0.54, a: 0.07}
+  lampFlickerSpeed: 3.1
+  lampFlickerAmplitude: 0.032
+  vignetteColor: {r: 0.03, g: 0.02, b: 0.01, a: 0.72}
+  dustMoteCount: 18
+  dustMoteColor: {r: 1, g: 0.93, b: 0.78, a: 0.26}
+  dustMoteSpeed: 14
+  titleFontSize: 36
+  bodyFontSize: 28
+  captionFontSize: 24
+  tmpOutlineWidth: 0.2
+  tmpOutlineColor: {r: 0.06, g: 0.04, b: 0.03, a: 0.92}
+  lightTextColor: {r: 0.91, g: 0.886, b: 0.816, a: 1}
+  darkInkColor: {r: 0.14, g: 0.12, b: 0.09, a: 1}
+  mutedInkColor: {r: 0.32, g: 0.35, b: 0.33, a: 1}
+  accentColor: {r: 0.949, g: 0.702, b: 0.239, a: 1}
+  warnColor: {r: 0.702, g: 0.204, b: 0.169, a: 1}
+  buttonNormalTint: {r: 1, g: 1, b: 1, a: 1}
+  buttonHoverTint: {r: 1, g: 0.94, b: 0.82, a: 1}
+  buttonDisabledTint: {r: 0.55, g: 0.52, b: 0.48, a: 0.75}
+  gaugeFillLow: {r: 0.84, g: 0.28, b: 0.2, a: 1}
+  gaugeFillMid: {r: 0.92, g: 0.7, b: 0.22, a: 1}
+  gaugeFillHigh: {r: 0.36, g: 0.76, b: 0.34, a: 1}

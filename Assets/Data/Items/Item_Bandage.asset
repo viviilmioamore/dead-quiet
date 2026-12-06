@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Item_Bandage
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Bandage
+  icon: {fileID: -8395197540377553240, guid: 9c0bdcdaf86ff4a449397282215a0265, type: 3}
+  description: Stops bleeding and restores health.
   color: {r: 0.85, g: 0.2, b: 0.2, a: 1}
   slotsTaken: 1
   category: 2

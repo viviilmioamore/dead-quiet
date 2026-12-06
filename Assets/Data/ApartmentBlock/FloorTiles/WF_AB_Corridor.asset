@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c379da8fa3e37d4a8ba15bca6afbed2, type: 3}
+  m_Name: WF_AB_Corridor
+  m_EditorClassIdentifier: Assembly-CSharp::WeightedFloorTile
+  variants:
+  - sprite: {fileID: 7342268056345237474, guid: 1f1bbbbd083d43c42806a7754b4b8922, type: 3}
+    weight: 4
+    tint: {r: 0.76, g: 0.78, b: 0.82, a: 1}
+    allowRandom90Rotation: 0
+  - sprite: {fileID: 1703769439417628192, guid: be7d8295812fe0d4c88e5d8f138c7a82, type: 3}
+    weight: 2
+    tint: {r: 0.72, g: 0.74, b: 0.78, a: 1}
+    allowRandom90Rotation: 1
+  seed: 302
+  colliderType: 0

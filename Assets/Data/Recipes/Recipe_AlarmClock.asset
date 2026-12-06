@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f3455882ff541240acb144cc18f9178, type: 3}
+  m_Name: Recipe_AlarmClock
+  m_EditorClassIdentifier: Assembly-CSharp::Recipe
+  displayName: Alarm Clock
+  inputs:
+  - item: {fileID: 11400000, guid: 02e52ff91d7e654438b9ce3e3ece24fe, type: 2}
+    count: 2
+  - item: {fileID: 11400000, guid: 5dd0be21b399c0c45bf5b5c447750e27, type: 2}
+    count: 1
+  output: {fileID: 11400000, guid: 09c5aca87e0f32d47b69ec17bc0266f6, type: 2}
+  outputCount: 1

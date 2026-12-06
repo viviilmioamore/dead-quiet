@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Item_PlasticBottle
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: Plastic Bottle
+  icon: {fileID: 6226233522446349065, guid: e30bc8799a87a1d49a5ea89ea86cbc4d, type: 3}
+  description: Empty plastic bottle for crafting suppressors.
   color: {r: 0.3, g: 0.6, b: 0.75, a: 1}
   slotsTaken: 1
   category: 3

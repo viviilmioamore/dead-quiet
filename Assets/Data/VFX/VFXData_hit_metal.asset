@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3e8d96deb9486f458a3ca2280f8ebb6, type: 3}
+  m_Name: VFXData_hit_metal
+  m_EditorClassIdentifier: Assembly-CSharp::VFXData
+  id: hit_metal
+  prefab: {fileID: 0}
+  kind: 0
+  duration: 0.3
+  scale: 1
+  color: {r: 1, g: 0.86, b: 0.3, a: 1}
+  secondaryColor: {r: 1, g: 0.5, b: 0.12, a: 0.9}
+  particleCount: 12
+  particleSpeedMin: 2.5
+  particleSpeedMax: 6.5
+  particleSizeMin: 0.04
+  particleSizeMax: 0.1
+  spreadAngle: 110
+  gravity: 0
+  useShardShape: 1
+  useLight: 1
+  lightIntensity: 0.8
+  lightRadius: 2.5
+  lightDuration: 0.04
+  lightColor: {r: 1, g: 0.85, b: 0.45, a: 1}
+  soundClip: {fileID: 0}
+  soundVolume: 0.32
+  synthFrequency: 1150
+  synthDuration: 0.08
+  synthNoiseMix: 0.35
+  cameraShakeStrength: 0
+  cameraShakeDuration: 0.12

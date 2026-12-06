@@ -27,9 +27,18 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float currentStamina;
 
     private Rigidbody2D rb;
+    private PlayerInventory inventory;
     private Vector2 moveInput;
     private Vector2 mouseWorldPos;
     private float footstepTimer = 0f;
+    private Vector2 slipVelocity;
+    private float slipEndTime;
+
+    /// <summary>When true, movement input is ignored (a UI panel is open).</summary>
+    public static bool InputLocked;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetInputLock() { InputLocked = false; }
 
     public MovementMode CurrentMode => currentMode;
     public float CurrentStamina => currentStamina;
@@ -39,6 +48,7 @@ public class PlayerController : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        inventory = GetComponent<PlayerInventory>();
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
 
@@ -65,6 +75,7 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         HandleInput();
+        if (InputLocked) moveInput = Vector2.zero;
         UpdateStaminaAndMode();
         UpdateMouseAim();
         UpdateFootsteps();
@@ -123,6 +134,11 @@ public class PlayerController : MonoBehaviour
         }
 
         bool isMoving = moveInput.sqrMagnitude > 0.001f;
+        bool carryingHeavy = IsCarryingHeavy();
+        if (carryingHeavy && (config == null || config.DisableSprintWhenHeavy))
+        {
+            sprintHeld = false;
+        }
 
         float maxStamina = config != null ? config.MaxStamina : 100f;
         float drainRate = config != null ? config.StaminaDrainRate : 25f;
@@ -185,7 +201,33 @@ public class PlayerController : MonoBehaviour
             };
         }
 
+        if (IsCarryingHeavy())
+        {
+            speed *= config != null ? config.HeavyCarrySpeedMultiplier : 0.65f;
+        }
+
+        if (Time.time < slipEndTime)
+        {
+            rb.linearVelocity = slipVelocity;
+            return;
+        }
+
         rb.linearVelocity = moveInput * speed;
+    }
+
+    public void ApplySlip(Vector2 direction, float slipSpeed, float duration)
+    {
+        if (duration <= 0f || slipSpeed <= 0f) return;
+        Vector2 dir = direction.sqrMagnitude > 0.001f ? direction.normalized : (Vector2)transform.up;
+        slipVelocity = dir * slipSpeed;
+        slipEndTime = Time.time + duration;
+    }
+
+    public bool IsCarryingHeavy()
+    {
+        if (inventory == null) return false;
+        int minSlots = config != null ? config.HeavyItemMinSlots : 4;
+        return inventory.HasHeavyItem(minSlots);
     }
 
     private void ApplyRotation()

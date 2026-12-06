@@ -1,0 +1,79 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 52c15bb1242ba874fb9bbcf3a3f88afd, type: 3}
+  m_Name: VFXSettings
+  m_EditorClassIdentifier: Assembly-CSharp::VFXSettings
+  defaultQuality: 2
+  lowParticleMultiplier: 0.35
+  mediumParticleMultiplier: 0.65
+  highParticleMultiplier: 1
+  maxParticles: 400
+  maxBloodDecals: 40
+  maxCorpses: 20
+  corpseFadeDuration: 2
+  poolInitialSize: 4
+  effectsSortingLayer: Effects
+  decalSortingOrder: 1
+  corpseSortingOrder: 2
+  vfxSortingOrder: 15
+  damageFlashDuration: 0.25
+  damageFlashAlpha: 0.48
+  damageShakeStrength: 0.16
+  damageShakeDuration: 0.14
+  lowHealthThreshold: 0.25
+  lowHealthPulseSpeed: 3.5
+  lowHealthMinAlpha: 0.14
+  lowHealthMaxAlpha: 0.4
+  deathSlowMoScale: 0.3
+  deathSlowMoDuration: 1
+  deathFadeDuration: 0.65
+  deathFlashAlpha: 0.62
+  deathDesaturateAlpha: 0.45
+  deathHeartbeatVolume: 0.65
+  soundQuietMaxRadius: 5
+  soundLoudMinRadius: 15
+  soundQuietColor: {r: 1, g: 0.92, b: 0.28, a: 0.72}
+  soundMediumColor: {r: 1, g: 0.55, b: 0.15, a: 0.78}
+  soundLoudColor: {r: 1, g: 0.18, b: 0.14, a: 0.85}
+  metalTags:
+  - Metal
+  woodTags:
+  - Wood
+  stoneTags:
+  - Stone
+  - Concrete
+  defaultHitVfxId: hit_stone
+  metalHitVfxId: hit_metal
+  woodHitVfxId: hit_wood
+  bloodHitVfxId: hit_blood
+  effects:
+  - {fileID: 11400000, guid: d9ea1f9e7de884c469f831593d7fb27d, type: 2}
+  - {fileID: 11400000, guid: 68f49bfa2a8bade4d87344eae7e693c8, type: 2}
+  - {fileID: 11400000, guid: a624a254a8c81f34781ebd0b881e90e0, type: 2}
+  - {fileID: 11400000, guid: 4f4d8f63163a4d84cb8cfe803b6a72f0, type: 2}
+  - {fileID: 11400000, guid: 614cca0dcaa10a34aa5adb0e687ca0f2, type: 2}
+  - {fileID: 11400000, guid: b1226525cb694d34792e508ead852111, type: 2}
+  - {fileID: 11400000, guid: fecab5748740f7540b7c59b76037dcbe, type: 2}
+  - {fileID: 11400000, guid: cb8c4cfcec39ff443a5f5b8b9eb9854e, type: 2}
+  - {fileID: 11400000, guid: 12130d443c4d54c4dacfad5480b2eb18, type: 2}
+  - {fileID: 11400000, guid: 1add7c2c2e7f7fa4b824c55e84cf5114, type: 2}
+  - {fileID: 11400000, guid: a0477679d3172fe4f8887f76d77d88d4, type: 2}
+  - {fileID: 11400000, guid: ca9668061f4cef441af69df0483a36f6, type: 2}
+  - {fileID: 11400000, guid: c97f4d1b2e327ac4fb3a4b6a043fddc4, type: 2}
+  - {fileID: 11400000, guid: 41ce9f64cf5287a45b60a75db6c58616, type: 2}
+  - {fileID: 11400000, guid: 3d27fb300f601554dbd2fb159f91bbb9, type: 2}
+  - {fileID: 11400000, guid: 3de4dce294762a5429cee77eebe697e9, type: 2}
+  - {fileID: 11400000, guid: d301f017e77c8334e9dafdbde478d3c4, type: 2}
+  - {fileID: 11400000, guid: a4f1e3ea014df2846a713d5385c25a4b, type: 2}
+  - {fileID: 11400000, guid: c0c6335ca579b29488b1e939496fba44, type: 2}
+  - {fileID: 11400000, guid: bf2e6f77543c9b140b975c15b3823997, type: 2}
+  - {fileID: 11400000, guid: 6c1b928e7957bfe41a396e8f19760791, type: 2}

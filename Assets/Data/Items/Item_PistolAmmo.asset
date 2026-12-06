@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Item_PistolAmmo
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   displayName: 9mm Ammo
+  icon: {fileID: -3730254250421791727, guid: 0fd22d822f72f4c45894ea2856e14095, type: 3}
+  description: Box of 9mm pistol cartridges.
   color: {r: 0.8, g: 0.65, b: 0.15, a: 1}
   slotsTaken: 1
   category: 1

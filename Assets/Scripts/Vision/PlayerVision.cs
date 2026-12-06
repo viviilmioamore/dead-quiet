@@ -18,10 +18,17 @@ public class PlayerVision : MonoBehaviour
     [Tooltip("Global ambient light in the scene")]
     [SerializeField] private Light2D globalLight;
 
+    [Header("Flashlight Runtime")]
+    [SerializeField] private bool flashlightOn = true;
+
+    private static AudioClip cachedClickClip;
+
     public VisionConfig Config => visionConfig;
+    public bool IsFlashlightOn => flashlightOn;
 
     private void Awake()
     {
+        flashlightOn = true;
         ApplyConfig();
     }
 
@@ -35,15 +42,51 @@ public class PlayerVision : MonoBehaviour
         ApplyConfig();
     }
 
-#if UNITY_EDITOR
     private void Update()
     {
+#if UNITY_EDITOR
         if (!Application.isPlaying)
         {
             ApplyConfig();
+            return;
+        }
+#endif
+        if (!PlayerController.InputLocked && KeyInput.FlashlightTogglePressed())
+        {
+            SetFlashlight(!flashlightOn, true);
         }
     }
-#endif
+
+    public void SetFlashlight(bool on, bool playSound = false)
+    {
+        flashlightOn = on;
+        if (coneLight != null)
+            coneLight.enabled = flashlightOn;
+
+        if (playSound && Application.isPlaying)
+        {
+            AudioClip clip = GetClickClip();
+            if (clip != null)
+                AudioSource.PlayClipAtPoint(clip, transform.position, 0.35f * UISettingsStore.SfxVolume * UISettingsStore.MasterVolume);
+        }
+    }
+
+    private static AudioClip GetClickClip()
+    {
+        if (cachedClickClip != null) return cachedClickClip;
+        int sr = 22050;
+        int n = Mathf.CeilToInt(sr * 0.045f);
+        float[] pcm = new float[n];
+        for (int i = 0; i < n; i++)
+        {
+            float t = i / (float)sr;
+            float env = Mathf.Exp(-t * 95f);
+            pcm[i] = (Mathf.Sin(2f * Mathf.PI * 1850f * t) * 0.6f + Mathf.Sin(2f * Mathf.PI * 720f * t) * 0.4f) * env;
+        }
+        cachedClickClip = AudioClip.Create("Synth_FlashlightClick", n, 1, sr, false);
+        cachedClickClip.SetData(pcm, 0);
+        return cachedClickClip;
+    }
 
     public void ApplyConfig()
     {
@@ -60,6 +103,7 @@ public class PlayerVision : MonoBehaviour
             coneLight.color = visionConfig.FlashlightColor;
             coneLight.shadowsEnabled = true;
             coneLight.shadowIntensity = 1.0f;
+            if (Application.isPlaying) coneLight.enabled = flashlightOn;
         }
 
         if (closeLight != null)

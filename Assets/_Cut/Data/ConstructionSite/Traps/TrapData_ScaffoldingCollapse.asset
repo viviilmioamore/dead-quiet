@@ -1,0 +1,69 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 233ce03b3bd879948bfa8af6e3993ab2, type: 3}
+  m_Name: TrapData_ScaffoldingCollapse
+  m_EditorClassIdentifier: Assembly-CSharp::TrapData
+  displayName: "\u0421\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0435
+    \u043B\u0435\u0441\u0430"
+  noiseRadius: 20
+  damage: 55
+  firedMessage: "\u0421\u0442\u0440\u043E\u0438\u0442\u0435\u043B\u044C\u043D\u044B\u0435
+    \u043B\u0435\u0441\u0430 \u043E\u0431\u0440\u0443\u0448\u0438\u043B\u0438\u0441\u044C!"
+  emitAtPlayer: 0
+  crouchSafe: 0
+  triggerOnce: 1
+  repeatWhileMoving: 0
+  repeatInterval: 0.6
+  rearmDelay: 1.5
+  canBeDisarmed: 0
+  disarmItem: {fileID: 0}
+  consumeDisarmItem: 1
+  disarmHoldTime: 2
+  disarmRange: 2
+  idleColor: {r: 1, g: 1, b: 1, a: 1}
+  firedColor: {r: 0.55, g: 0.5, b: 0.45, a: 0.9}
+  disarmedColor: {r: 0.3, g: 0.6, b: 0.3, a: 0.4}
+  pushPrompt: "[E] \u0422\u043E\u043B\u043A\u043D\u0443\u0442\u044C \u043B\u0435\u0441\u0430"
+  zombieDamage: 260
+  fallDistance: 2.6
+  fallDuration: 0.26
+  gunshotMinSoundRadius: 7
+  gunshotTriggerDistance: 5.5
+  crushZoneSize: {x: 4.8, y: 2.8}
+  lampOnDuration: 3.5
+  lampOffDuration: 2.5
+  lampFlickerDuration: 0.6
+  lampOnIntensity: 0.75
+  lampOffIntensity: 0
+  lampOuterRadius: 7.5
+  lampColor: {r: 0.75, g: 0.9, b: 1, a: 1}
+  slipSpeed: 0
+  slipDuration: 0
+  leverZombieTriggerRadius: 0.75
+  explosionRadius: 3
+  explosionDamagePlayer: 35
+  explosionDamageZombie: 120
+  fireDuration: 7
+  fireRadius: 2.6
+  fireTickInterval: 0.5
+  fireDamagePerTickPlayer: 8
+  fireDamagePerTickZombie: 20
+  fireColor: {r: 1, g: 0.42, b: 0.08, a: 0.65}
+  keyItem: {fileID: 0}
+  keyUnlockTime: 0.5
+  consumeKey: 0
+  holeDustInterval: 3.2
+  swingAmplitude: 4.5
+  swingPeriod: 4.4
+  swingHitRadius: 1.35
+  swingHitCooldown: 1.1
+  vfxId: trap_debris_dust

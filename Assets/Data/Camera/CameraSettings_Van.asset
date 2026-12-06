@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d18d552c4bd45b43945c4cac3dd76a5, type: 3}
+  m_Name: CameraSettings_Van
+  m_EditorClassIdentifier: Assembly-CSharp::CameraSettings
+  sceneType: 1
+  defaultOrthographicSize: 4
+  minOrthographicSize: 4
+  maxOrthographicSize: 4
+  allowMouseWheelZoom: 0
+  zoomStep: 0
+  zoomSmoothSpeed: 10
+  followSmoothSpeed: 10
+  zOffset: -10
+  boundsPadding: 0
+  shakeBoundsOverflow: 0.2
+  backgroundColor: {r: 0.03, g: 0.025, b: 0.02, a: 1}

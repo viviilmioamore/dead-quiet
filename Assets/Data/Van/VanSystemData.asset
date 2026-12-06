@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dbd52e33007f344f92e15965da97c44, type: 3}
+  m_Name: VanSystemData
+  m_EditorClassIdentifier: Assembly-CSharp::VanSystemData
+  systems:
+  - displayName: Electrics
+    contributionPercent: 25
+    minorShare: 0.5
+    requirements:
+    - item: {fileID: 11400000, guid: 805d5f845190ebf4baddf4c76e77eff4, type: 2}
+      count: 2
+      isKey: 0
+      purpose: Wiring for lights and instruments
+      whereHint: Supermarket, Apartment Block
+    - item: {fileID: 11400000, guid: b8ab231a5cb20ee4c87459ee3567970a, type: 2}
+      count: 1
+      isKey: 0
+      purpose: Protects the van electrical circuit
+      whereHint: Supermarket, Apartment Block
+    - item: {fileID: 11400000, guid: 73a094e9d2ae2eb4bb1e51cc7af33e96, type: 2}
+      count: 1
+      isKey: 1
+      purpose: Powers the nav unit to reveal new districts
+      whereHint: Supermarket
+  - displayName: Engine
+    contributionPercent: 25
+    minorShare: 0.5
+    requirements:
+    - item: {fileID: 11400000, guid: f59e80a76075ef345a40914d41840332, type: 2}
+      count: 2
+      isKey: 0
+      purpose: Required to fire up the engine
+      whereHint: Auto Service, Hospital
+    - item: {fileID: 11400000, guid: dfc7c7d493ccd454b95ce7e4cc1624e0, type: 2}
+      count: 1
+      isKey: 0
+      purpose: Keeps the engine running clean
+      whereHint: Gas Station
+    - item: {fileID: 11400000, guid: 78ecd76e14bf83b49b1494f824c34a2b, type: 2}
+      count: 1
+      isKey: 1
+      purpose: Pulls the armored van into outer districts
+      whereHint: Auto Service
+  - displayName: Body & Armor
+    contributionPercent: 25
+    minorShare: 0.5
+    requirements:
+    - item: {fileID: 11400000, guid: 02e52ff91d7e654438b9ce3e3ece24fe, type: 2}
+      count: 2
+      isKey: 0
+      purpose: Patches hull breaches in the bodywork
+      whereHint: Auto Service, Hospital
+    - item: {fileID: 11400000, guid: ecc3c9b086e93064284b8ac1c5cbe468, type: 2}
+      count: 3
+      isKey: 0
+      purpose: Fasteners for armor plating
+      whereHint: Gas Station
+    - item: {fileID: 11400000, guid: 795d5558f5e25bb418bbddb69e1ebf4e, type: 2}
+      count: 1
+      isKey: 1
+      purpose: Battering ram and window grates
+      whereHint: Hospital (locked basement workshop)
+  - displayName: Suspension
+    contributionPercent: 25
+    minorShare: 0.5
+    requirements:
+    - item: {fileID: 11400000, guid: 656120b8a16e2c14e8ddaee9ee88e6f5, type: 2}
+      count: 1
+      isKey: 0
+      purpose: Cooling and brake line hose
+      whereHint: Gas Station, Hospital
+    - item: {fileID: 11400000, guid: b39baaf2a7282f54aad23728873ddef9, type: 2}
+      count: 1
+      isKey: 0
+      purpose: Drives auxiliary engine units
+      whereHint: Apartment Block, Auto Service
+    - item: {fileID: 11400000, guid: 9d890c3ead54d454ca83b9b46aa07664, type: 2}
+      count: 1
+      isKey: 1
+      purpose: Off-road traction for the highway breakout
+      whereHint: Auto Service (garage tire rack)
+  installHoldTime: 1.5
+  standPanelWidth: 780
+  standPanelHeight: 470
+  boardHeaderFontSize: 36
+  boardBodyFontSize: 26
+  boardSmallFontSize: 21
+  boardHeaderHeight: 76
+  boardTotalRowHeight: 56
+  boardSpacing: 12
+  boardCloseButtonSize: 56
+  boardHintWidth: 520
+  padding: 14
+  closeExtraDistance: 0.6
+  panelColor: {r: 0.1, g: 0.08, b: 0.07, a: 0.96}
+  columnColor: {r: 0.17, g: 0.14, b: 0.12, a: 1}
+  rowColor: {r: 0.24, g: 0.19, b: 0.15, a: 1}
+  rowHoverColor: {r: 0.45, g: 0.3, b: 0.12, a: 1}
+  selectedColor: {r: 0.5, g: 0.34, b: 0.14, a: 1}
+  textColor: {r: 0.92, g: 0.85, b: 0.72, a: 1}
+  dimTextColor: {r: 0.62, g: 0.55, b: 0.46, a: 1}
+  accentColor: {r: 1, g: 0.7, b: 0.25, a: 1}
+  inStockColor: {r: 0.4, g: 0.9, b: 0.4, a: 1}
+  barBackground: {r: 0.05, g: 0.04, b: 0.03, a: 1}
+  barFill: {r: 1, g: 0.65, b: 0.2, a: 1}
+  barDone: {r: 0.45, g: 0.85, b: 0.4, a: 1}
+  gaugeSize: {x: 3.2, y: 0.45}
+  gaugeBorder: 0.06
+  gaugeFrame: {r: 0.1, g: 0.09, b: 0.08, a: 1}

@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(ZombieMover))]
@@ -54,14 +56,32 @@ public class ZombieController : MonoBehaviour, IHearSound
     private float lostSightTimer = 0f;
     private float lastAttackTime = -99f;
     private float lastScreamTime = -99f;
+    private float lastFootstepTime = -99f;
+    private float footstepTimer = 0f;
     private bool isScreaming = false;
 
     private float searchTimer = 0f;
     private float searchBaseAngle = 0f;
+    private Vector3 indicatorBaseScale = Vector3.one;
+    private Vector3 indicatorBaseLocalPos;
+    private float indicatorPopTimer = 0f;
+    private bool indicatorInitialized = false;
+
+    // Scaffolding runner & armored guard runtime state
+    private bool isPerched = false;
+    private bool isJumpingDown = false;
+    private Light2D guardFlashlight;
+
+    private static float VisionMult => RaidSiteController.ActiveDifficulty != null ? RaidSiteController.ActiveDifficulty.enemyVisionRangeMultiplier : 1f;
+    private static float HearingMult => RaidSiteController.ActiveDifficulty != null ? RaidSiteController.ActiveDifficulty.enemyHearingMultiplier : 1f;
+    private static float SpeedMult => RaidSiteController.ActiveDifficulty != null ? RaidSiteController.ActiveDifficulty.enemySpeedMultiplier : 1f;
+    private static float DamageMult => RaidSiteController.ActiveDifficulty != null ? RaidSiteController.ActiveDifficulty.enemyDamageMultiplier : 1f;
 
     public Vector2 ListenerPosition => transform.position;
     public ZombieState CurrentState => currentState;
     public ZombieConfig Config => config;
+
+    public event System.Action OnAttacked;
 
     private void Awake()
     {
@@ -69,6 +89,24 @@ public class ZombieController : MonoBehaviour, IHearSound
         zombieMover = GetComponent<ZombieMover>();
         rb.gravityScale = 0f;
         rb.freezeRotation = true;
+
+        if (config is EnemyData enemyData)
+        {
+            if (enemyData.VisualScale > 0.01f && Mathf.Abs(enemyData.VisualScale - 1f) > 0.01f)
+            {
+                transform.localScale *= enemyData.VisualScale;
+            }
+            var bodyRenderer = GetComponent<SpriteRenderer>();
+            if (bodyRenderer != null && bodyRenderer != indicatorRenderer)
+            {
+                bodyRenderer.color = enemyData.TintColor;
+            }
+            isPerched = enemyData.StartsPerchedOnScaffolding;
+            if (enemyData.HasFlashlight)
+            {
+                SetupGuardFlashlight(enemyData);
+            }
+        }
 
         if (initialFacingDirection.sqrMagnitude > 0.001f)
         {
@@ -131,6 +169,134 @@ public class ZombieController : MonoBehaviour, IHearSound
                 UpdateSearch();
                 break;
         }
+
+        UpdateHeavyFootsteps();
+        UpdateIndicatorAnimation();
+    }
+
+    private void UpdateIndicatorAnimation()
+    {
+        if (indicatorRenderer == null || !indicatorRenderer.enabled) return;
+        if (!indicatorInitialized)
+        {
+            indicatorBaseScale = indicatorRenderer.transform.localScale;
+            indicatorBaseLocalPos = indicatorRenderer.transform.localPosition;
+            indicatorInitialized = true;
+        }
+
+        indicatorPopTimer += Time.deltaTime;
+        float popDur = 0.22f;
+        float s = 1f;
+        if (indicatorPopTimer < popDur)
+        {
+            float t = indicatorPopTimer / popDur;
+            s = t < 0.6f ? Mathf.Lerp(0.1f, 1.35f, t / 0.6f) : Mathf.Lerp(1.35f, 1.0f, (t - 0.6f) / 0.4f);
+        }
+        indicatorRenderer.transform.localScale = indicatorBaseScale * s;
+        float bob = Mathf.Sin(Time.time * 5.5f) * 0.06f;
+        indicatorRenderer.transform.localPosition = indicatorBaseLocalPos + new Vector3(0f, bob, 0f);
+    }
+
+    public void HideIndicator()
+    {
+        if (indicatorRenderer != null) indicatorRenderer.enabled = false;
+    }
+
+    public void DisableFlashlight()
+    {
+        if (guardFlashlight != null) guardFlashlight.enabled = false;
+    }
+
+    private void SetupGuardFlashlight(EnemyData enemyData)
+    {
+        Transform existing = transform.Find("GuardFlashlight");
+        GameObject lightGo = existing != null ? existing.gameObject : new GameObject("GuardFlashlight");
+        if (existing == null)
+        {
+            lightGo.transform.SetParent(transform, false);
+            lightGo.transform.localPosition = new Vector3(0f, 0.35f, 0f);
+            lightGo.transform.localRotation = Quaternion.identity;
+        }
+        guardFlashlight = lightGo.GetComponent<Light2D>();
+        if (guardFlashlight == null) guardFlashlight = lightGo.AddComponent<Light2D>();
+        guardFlashlight.lightType = Light2D.LightType.Point;
+        guardFlashlight.color = enemyData.FlashlightColor;
+        guardFlashlight.intensity = enemyData.FlashlightIntensity;
+        guardFlashlight.pointLightOuterRadius = enemyData.FlashlightRange;
+        guardFlashlight.pointLightInnerRadius = 0.4f;
+        guardFlashlight.pointLightOuterAngle = enemyData.FlashlightAngle;
+        guardFlashlight.pointLightInnerAngle = enemyData.FlashlightAngle * 0.55f;
+        guardFlashlight.falloffIntensity = 0.45f;
+        guardFlashlight.shadowsEnabled = true;
+    }
+
+    private IEnumerator JumpDownFromScaffolding(EnemyData enemyData)
+    {
+        isPerched = false;
+        isJumpingDown = true;
+
+        Vector2 startPos = transform.position;
+        Vector2 targetDir = (lastKnownPlayerPosition - startPos);
+        if (targetDir.sqrMagnitude < 0.01f) targetDir = transform.up;
+        targetDir.Normalize();
+
+        float jumpDist = Mathf.Max(0.4f, enemyData.JumpDownDistance);
+        Vector2 endPos = startPos + targetDir * jumpDist;
+
+        // Ensure we don't jump inside a solid wall
+        int obstacleMask = LayerMask.GetMask("Obstacle");
+        RaycastHit2D wallHit = Physics2D.Raycast(startPos, targetDir, jumpDist, obstacleMask);
+        if (wallHit.collider != null)
+        {
+            endPos = startPos + targetDir * Mathf.Max(0.2f, wallHit.distance - 0.5f);
+        }
+
+        Vector3 baseScale = transform.localScale;
+        float dur = Mathf.Max(0.1f, enemyData.JumpDownDuration);
+        float t = 0f;
+        while (t < dur)
+        {
+            t += Time.deltaTime;
+            float k = Mathf.Clamp01(t / dur);
+            Vector2 pos = Vector2.Lerp(startPos, endPos, k);
+            if (rb != null) rb.MovePosition(pos);
+            else transform.position = pos;
+
+            float arc = 1f + Mathf.Sin(k * Mathf.PI) * 0.35f;
+            transform.localScale = baseScale * arc;
+            yield return null;
+        }
+
+        transform.localScale = baseScale;
+        isJumpingDown = false;
+
+        // Landing impact creates SoundWave + debris dust VFX
+        VFXManager.Instance.Play("trap_debris_dust", transform.position, Quaternion.identity);
+        if (enemyData.JumpDownNoiseRadius > 0.1f)
+        {
+            lastFootstepTime = Time.time;
+            SoundSystem.Emit(transform.position, enemyData.JumpDownNoiseRadius);
+        }
+    }
+
+    private void UpdateHeavyFootsteps()
+    {
+        if (config == null || config.FootstepNoiseRadius <= 0.01f) return;
+
+        bool moving = rb != null && rb.linearVelocity.sqrMagnitude > 0.05f;
+        if (!moving)
+        {
+            footstepTimer = 0f;
+            return;
+        }
+
+        footstepTimer -= Time.deltaTime;
+        if (footstepTimer <= 0f)
+        {
+            lastFootstepTime = Time.time;
+            SoundSystem.Emit(transform.position, config.FootstepNoiseRadius);
+            footstepTimer = Mathf.Max(0.15f, config.FootstepInterval);
+        }
     }
 
     private void FixedUpdate()
@@ -145,52 +311,71 @@ public class ZombieController : MonoBehaviour, IHearSound
 
         Vector2 toPlayer = (Vector2)playerTarget.position - (Vector2)transform.position;
         float dist = toPlayer.magnitude;
+        float effectiveRange = config.VisionRange * VisionMult;
+        float effectiveAngle = config.VisionConeAngle;
 
-        if (dist <= config.VisionRange)
+        if (config is EnemyData ed && ed.HasFlashlight)
+        {
+            float beamRange = ed.FlashlightRange * VisionMult;
+            if (dist <= beamRange)
+            {
+                Vector2 facingBeam = transform.up;
+                float beamAngle = Vector2.Angle(facingBeam, toPlayer);
+                if (beamAngle <= ed.FlashlightAngle * 0.5f && HasClearLineOfSight(toPlayer, dist))
+                {
+                    SpotPlayer();
+                    return;
+                }
+            }
+        }
+
+        if (dist <= effectiveRange)
         {
             Vector2 facing = transform.up;
             float angle = Vector2.Angle(facing, toPlayer);
 
-            if (angle <= config.VisionConeAngle * 0.5f)
+            if (angle <= effectiveAngle * 0.5f && HasClearLineOfSight(toPlayer, dist))
             {
-                // Line of sight raycast
-                RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, toPlayer.normalized, dist);
-                bool blocked = false;
-
-                foreach (var hit in hits)
-                {
-                    if (hit.collider.gameObject == gameObject) continue;
-                    if (hit.collider.transform == playerTarget || hit.collider.transform.IsChildOf(playerTarget)) continue;
-                    if (hit.collider.GetComponent<SoundDummy>() != null) continue;
-
-                    // Obstacle / Wall hit
-                    blocked = true;
-                    break;
-                }
-
-                if (!blocked)
-                {
-                    canSeePlayer = true;
-                    lastKnownPlayerPosition = playerTarget.position;
-                    lostSightTimer = 0f;
-
-                    if (currentState != ZombieState.Alert)
-                    {
-                        SetState(ZombieState.Alert);
-                    }
-                }
+                SpotPlayer();
             }
+        }
+    }
+
+    private bool HasClearLineOfSight(Vector2 toPlayer, float dist)
+    {
+        RaycastHit2D[] hits = Physics2D.RaycastAll(transform.position, toPlayer.normalized, dist);
+        foreach (var hit in hits)
+        {
+            if (hit.collider.gameObject == gameObject) continue;
+            if (hit.collider.transform == playerTarget || hit.collider.transform.IsChildOf(playerTarget)) continue;
+            if (hit.collider.GetComponent<SoundDummy>() != null) continue;
+            return false;
+        }
+        return true;
+    }
+
+    private void SpotPlayer()
+    {
+        canSeePlayer = true;
+        lastKnownPlayerPosition = playerTarget.position;
+        lostSightTimer = 0f;
+
+        if (currentState != ZombieState.Alert)
+        {
+            SetState(ZombieState.Alert);
         }
     }
 
     public void OnHearSound(Vector2 soundOrigin, float soundRadius)
     {
-        // Ignore sound from own scream
+        // Ignore sound from own scream or own heavy footsteps
         if (isScreaming || Time.time < lastScreamTime + 0.15f) return;
+        if (Time.time < lastFootstepTime + 0.2f && Vector2.Distance(soundOrigin, transform.position) <= 0.75f) return;
 
         float loudThreshold = config != null ? config.LoudSoundThreshold : 12f;
+        float perceivedRadius = soundRadius * HearingMult;
 
-        if (soundRadius >= loudThreshold)
+        if (perceivedRadius >= loudThreshold)
         {
             // Loud sound: directly alerts zombie
             lastKnownPlayerPosition = soundOrigin;
@@ -238,6 +423,11 @@ public class ZombieController : MonoBehaviour, IHearSound
                 float screamRad = config != null ? config.ScreamRadius : 5f;
                 SoundSystem.Emit(transform.position, screamRad);
                 isScreaming = false;
+
+                if (isPerched && !isJumpingDown && config is EnemyData runnerData && runnerData.StartsPerchedOnScaffolding)
+                {
+                    StartCoroutine(JumpDownFromScaffolding(runnerData));
+                }
                 break;
 
             case ZombieState.Search:
@@ -267,7 +457,7 @@ public class ZombieController : MonoBehaviour, IHearSound
 
         if (dist > 0.4f)
         {
-            float speed = config != null ? config.MoveSpeedPatrol : 1.8f;
+            float speed = (config != null ? config.MoveSpeedPatrol : 1.8f) * SpeedMult;
             if (zombieMover != null)
             {
                 zombieMover.SetDestination(targetWp.position);
@@ -296,7 +486,7 @@ public class ZombieController : MonoBehaviour, IHearSound
 
             if (dist > 0.5f)
             {
-                float speed = config != null ? config.MoveSpeedPatrol : 1.8f;
+                float speed = (config != null ? config.MoveSpeedPatrol : 1.8f) * SpeedMult;
                 if (zombieMover != null)
                 {
                     zombieMover.SetDestination(targetSoundPosition);
@@ -325,8 +515,9 @@ public class ZombieController : MonoBehaviour, IHearSound
 
     private void UpdateAlert()
     {
+        if (isJumpingDown) return;
         Vector2 targetPos = canSeePlayer && playerTarget != null ? (Vector2)playerTarget.position : lastKnownPlayerPosition;
-        float speed = config != null ? config.MoveSpeedChase : 4.2f;
+        float speed = (config != null ? config.MoveSpeedChase : 4.2f) * SpeedMult;
 
         if (zombieMover != null)
         {
@@ -357,7 +548,9 @@ public class ZombieController : MonoBehaviour, IHearSound
                     if (playerHealth == null) playerHealth = playerTarget.GetComponentInParent<PlayerHealth>();
                     if (playerHealth != null)
                     {
-                        playerHealth.TakeDamage(config != null ? config.AttackDamage : 20f);
+                        float dmg = (config != null ? config.AttackDamage : 20f) * DamageMult;
+                        playerHealth.TakeDamage(dmg);
+                        OnAttacked?.Invoke();
                     }
                 }
             }
@@ -382,7 +575,7 @@ public class ZombieController : MonoBehaviour, IHearSound
 
         if (dist > 0.6f)
         {
-            float speed = config != null ? config.MoveSpeedPatrol : 1.8f;
+            float speed = (config != null ? config.MoveSpeedPatrol : 1.8f) * SpeedMult;
             if (zombieMover != null)
             {
                 zombieMover.SetDestination(lastKnownPlayerPosition);
@@ -418,6 +611,12 @@ public class ZombieController : MonoBehaviour, IHearSound
     private void UpdateIndicator()
     {
         if (indicatorRenderer == null) return;
+        if (!indicatorInitialized)
+        {
+            indicatorBaseScale = indicatorRenderer.transform.localScale;
+            indicatorBaseLocalPos = indicatorRenderer.transform.localPosition;
+            indicatorInitialized = true;
+        }
 
         switch (currentState)
         {
@@ -425,12 +624,14 @@ public class ZombieController : MonoBehaviour, IHearSound
                 indicatorRenderer.enabled = true;
                 indicatorRenderer.sprite = questionMarkSprite;
                 indicatorRenderer.color = Color.yellow;
+                indicatorPopTimer = 0f;
                 break;
 
             case ZombieState.Alert:
                 indicatorRenderer.enabled = true;
                 indicatorRenderer.sprite = exclamationMarkSprite;
                 indicatorRenderer.color = Color.red;
+                indicatorPopTimer = 0f;
                 break;
 
             default:

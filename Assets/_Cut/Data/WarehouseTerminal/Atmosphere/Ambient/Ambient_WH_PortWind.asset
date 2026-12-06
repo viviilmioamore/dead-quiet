@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95beb2910c5103a4491ef5fe84303edb, type: 3}
+  m_Name: Ambient_WH_PortWind
+  m_EditorClassIdentifier: Assembly-CSharp::AmbientZoneData
+  zoneName: "\u041D\u043E\u0447\u043D\u043E\u0439 \u0432\u0435\u0442\u0435\u0440
+    \u0432 \u043F\u043E\u0440\u0442\u0443"
+  soundKind: 4
+  clip: {fileID: 0}
+  volume: 0.16
+  radius: 45
+  looping: 1
+  oneShotIntervalMin: 4
+  oneShotIntervalMax: 10
+  pitchVariation: 0.08
