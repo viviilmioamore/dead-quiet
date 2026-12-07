@@ -41,7 +41,9 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth = Mathf.Max(0f, currentHealth - damage);
 
+#if UNITY_EDITOR
         Debug.Log($"Player hit: -{damage:F0} HP, now {currentHealth:F0}");
+#endif
         AudioManager.Instance.Play("player_hurt", transform.position);
         OnDamaged?.Invoke(damage, currentHealth);
 

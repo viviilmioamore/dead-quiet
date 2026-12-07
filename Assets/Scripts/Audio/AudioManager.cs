@@ -236,7 +236,7 @@ public class AudioManager : MonoBehaviour
         v.baseVolume = vol;
         src.outputAudioMixerGroup = library.GetMixerGroup(data.mixerGroup);
         src.clip = clip;
-        src.loop = forceLoop || data.loop;
+        src.loop = forceLoop;
         src.priority = data.priority;
         src.pitch = pitch;
 

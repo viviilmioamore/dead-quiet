@@ -65,7 +65,9 @@ public class ZombieHealth : MonoBehaviour
         }
 
         currentHealth = Mathf.Max(0f, currentHealth - damage);
+#if UNITY_EDITOR
         Debug.Log($"{name} took {damage:F0} damage, HP={currentHealth:F0}");
+#endif
 
         if (currentHealth <= 0f)
         {

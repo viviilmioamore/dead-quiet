@@ -24,8 +24,20 @@ public static class UIKit
 
     public static void EnsureEventSystem()
     {
-        if (Object.FindFirstObjectByType<EventSystem>() != null) return;
+        var existing = Object.FindFirstObjectByType<EventSystem>();
+        if (existing != null)
+        {
+            if (existing.GetComponent<InputSystemUIInputModule>() == null)
+            {
+                var legacy = existing.GetComponent<StandaloneInputModule>();
+                if (legacy != null) Object.Destroy(legacy);
+                var mod = existing.gameObject.AddComponent<InputSystemUIInputModule>();
+                mod.AssignDefaultActions();
+            }
+            return;
+        }
         var es = new GameObject("EventSystem", typeof(EventSystem), typeof(InputSystemUIInputModule));
+        Object.DontDestroyOnLoad(es);
         es.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
     }
 

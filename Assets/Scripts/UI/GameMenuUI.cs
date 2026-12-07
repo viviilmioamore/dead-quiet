@@ -34,6 +34,18 @@ public class GameMenuUI : MonoBehaviour
     TextMeshProUGUI ambValTmp;
     TextMeshProUGUI qualityValTmp;
     TextMeshProUGUI scaleValTmp;
+    TextMeshProUGUI fullscreenValTmp;
+    TextMeshProUGUI resolutionValTmp;
+
+    static readonly Vector2Int[] SupportedResolutions =
+    {
+        new Vector2Int(1280, 720),
+        new Vector2Int(1600, 900),
+        new Vector2Int(1920, 1080),
+        new Vector2Int(1920, 1200),
+        new Vector2Int(2560, 1080)
+    };
+    int resolutionIndex = 2;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatic()
@@ -111,6 +123,7 @@ public class GameMenuUI : MonoBehaviour
     {
         state = next;
         bool anyOpen = state != ScreenState.None;
+        if (anyOpen) UIKit.EnsureEventSystem();
 
         if (canvas != null) canvas.gameObject.SetActive(anyOpen);
         if (dimBg != null) dimBg.SetActive(anyOpen);
@@ -223,13 +236,13 @@ public class GameMenuUI : MonoBehaviour
     {
         var panel = UIKit.NewRect("SettingsPanel", canvas.transform);
         panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
-        panel.sizeDelta = new Vector2(960f, 940f);
+        panel.sizeDelta = new Vector2(980f, 1020f);
         UIKit.AddPanel(panel, t != null ? t.panelColor : new Color(0.08f, 0.09f, 0.11f, 0.94f));
         UIKit.AddBorder(panel.gameObject, t, t != null ? t.accentRust : (Color?)null);
 
         var vlg = panel.gameObject.AddComponent<VerticalLayoutGroup>();
-        vlg.padding = new RectOffset(40, 40, 36, 36);
-        vlg.spacing = 18f;
+        vlg.padding = new RectOffset(36, 36, 26, 26);
+        vlg.spacing = 10f;
         vlg.childControlWidth = true;
         vlg.childControlHeight = true;
         vlg.childForceExpandWidth = true;
@@ -266,6 +279,14 @@ public class GameMenuUI : MonoBehaviour
             () => { UISettingsStore.UiScale -= 0.1f; RefreshSettingsLabels(); },
             () => { UISettingsStore.UiScale += 0.1f; RefreshSettingsLabels(); });
 
+        fullscreenValTmp = AddStepRow(panel, "Display Mode", t,
+            () => { Screen.fullScreen = !Screen.fullScreen; RefreshSettingsLabels(); },
+            () => { Screen.fullScreen = !Screen.fullScreen; RefreshSettingsLabels(); });
+
+        resolutionValTmp = AddStepRow(panel, "Resolution", t,
+            () => { CycleResolution(-1); RefreshSettingsLabels(); },
+            () => { CycleResolution(+1); RefreshSettingsLabels(); });
+
         AddMenuButton(panel, "Back", () => SetState(returnFromSettings), t, true);
 
         settingsPanel = panel.gameObject;
@@ -284,7 +305,7 @@ public class GameMenuUI : MonoBehaviour
     static TextMeshProUGUI AddStepRow(Transform parent, string label, UITheme t, System.Action onDec, System.Action onInc)
     {
         var row = UIKit.NewRect("Row_" + label, parent);
-        row.gameObject.AddComponent<LayoutElement>().preferredHeight = 84f;
+        row.gameObject.AddComponent<LayoutElement>().preferredHeight = 68f;
         UIKit.AddPanel(row, t != null ? t.panelSecondaryColor : new Color(0.11f, 0.14f, 0.16f, 0.95f));
 
         var hlg = row.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -317,6 +338,13 @@ public class GameMenuUI : MonoBehaviour
         VFXManager.Instance.SetQuality((VFXQuality)next);
     }
 
+    void CycleResolution(int delta)
+    {
+        resolutionIndex = (resolutionIndex + delta + SupportedResolutions.Length) % SupportedResolutions.Length;
+        var res = SupportedResolutions[resolutionIndex];
+        Screen.SetResolution(res.x, res.y, Screen.fullScreen);
+    }
+
     void RefreshSettingsLabels()
     {
         if (masterValTmp != null) masterValTmp.text = Mathf.RoundToInt(UISettingsStore.MasterVolume * 100f) + "%";
@@ -326,6 +354,12 @@ public class GameMenuUI : MonoBehaviour
         if (ambValTmp != null) ambValTmp.text = Mathf.RoundToInt(UISettingsStore.AmbienceVolume * 100f) + "%";
         if (qualityValTmp != null) qualityValTmp.text = VFXManager.Instance != null ? VFXManager.Instance.Quality.ToString() : "High";
         if (scaleValTmp != null) scaleValTmp.text = UISettingsStore.UiScale.ToString("0.0") + "x";
+        if (fullscreenValTmp != null) fullscreenValTmp.text = Screen.fullScreen ? "Fullscreen" : "Windowed";
+        if (resolutionValTmp != null)
+        {
+            var r = SupportedResolutions[resolutionIndex];
+            resolutionValTmp.text = $"{r.x}x{r.y}";
+        }
     }
 
     public static void ReturnToMainMenu()

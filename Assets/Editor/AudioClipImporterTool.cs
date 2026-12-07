@@ -25,7 +25,7 @@ public static class AudioClipImporterTool
         "blockpost_theme", "ending_theme", "credits_theme",
         "van_ambience_loop", "van_wind", "fire_loop", "generator_loop",
         "light_flicker_buzz", "heartbeat_low_hp", "siren_alarm", "radio_static",
-        "alarm_clock_ring", "repair_weld", "engine_rev"
+        "alarm_clock_ring", "engine_rev"
     };
 
     static readonly HashSet<string> PlayerIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase)

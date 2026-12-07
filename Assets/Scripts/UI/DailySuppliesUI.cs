@@ -276,8 +276,8 @@ public class DailySuppliesUI : MonoBehaviour
             }
 
             float iconSz = day.isSpecial
-                ? (t != null ? Mathf.Max(144f, t.dailySpecialIconSize) : 152f)
-                : (t != null ? Mathf.Max(128f, t.dailyIconSize) : 132f);
+                ? Mathf.Clamp(t != null ? t.dailySpecialIconSize : 136f, 96f, 136f)
+                : Mathf.Clamp(t != null ? t.dailyIconSize : 108f, 88f, 110f);
 
             var glg = card.iconsContainer.GetComponent<GridLayoutGroup>();
             if (glg != null) glg.cellSize = new Vector2(iconSz, iconSz);
@@ -429,6 +429,7 @@ public class DailySuppliesUI : MonoBehaviour
         panel.offsetMax = Vector2.zero;
         UIKit.AddPanel(panel, t != null ? t.panelColor : new Color(0.08f, 0.09f, 0.11f, 0.94f));
         UIKit.AddBorder(panel.gameObject, t, t != null ? t.accentRust : (Color?)null);
+        panel.gameObject.AddComponent<RectMask2D>();
         modalAnim = UIKit.AttachPanelAnimator(panel.gameObject, t);
 
         float pad = t != null ? t.panelPadding : 32f;
@@ -486,7 +487,7 @@ public class DailySuppliesUI : MonoBehaviour
         h2.spacing = gap;
         h2.childControlWidth = true;
         h2.childControlHeight = true;
-        h2.childForceExpandWidth = false;
+        h2.childForceExpandWidth = true;
         h2.childForceExpandHeight = true;
 
         cards.Clear();
@@ -498,6 +499,8 @@ public class DailySuppliesUI : MonoBehaviour
             var parentRow = inRow1 ? row1 : row2;
             var cardRt = UIKit.NewRect("Day_" + (i + 1), parentRow);
             var le = cardRt.gameObject.AddComponent<LayoutElement>();
+            le.minWidth = 0f;
+            le.preferredWidth = 0f;
             le.flexibleWidth = (!inRow1 && isSpecial) ? 1.85f : 1f;
 
             var bg = UIKit.AddPanel(cardRt, t != null ? t.slotColor : new Color(0.14f, 0.17f, 0.20f, 0.96f));
@@ -518,12 +521,16 @@ public class DailySuppliesUI : MonoBehaviour
             dTmp.gameObject.AddComponent<LayoutElement>().preferredHeight = 44f;
 
             var iconsRt = UIKit.NewRect("Icons", cardRt);
-            iconsRt.gameObject.AddComponent<LayoutElement>().flexibleHeight = 1f;
+            var iconsLe = iconsRt.gameObject.AddComponent<LayoutElement>();
+            iconsLe.minWidth = 0f;
+            iconsLe.preferredWidth = 0f;
+            iconsLe.flexibleHeight = 1f;
             var glg = iconsRt.gameObject.AddComponent<GridLayoutGroup>();
+            glg.cellSize = new Vector2(104f, 104f);
             glg.spacing = new Vector2(12f, 12f);
             glg.childAlignment = TextAnchor.MiddleCenter;
             glg.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
-            glg.constraintCount = 3;
+            glg.constraintCount = 2;
 
             cards.Add(new DayCardView
             {

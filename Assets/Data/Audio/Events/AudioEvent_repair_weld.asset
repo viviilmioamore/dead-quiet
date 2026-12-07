@@ -21,7 +21,7 @@ MonoBehaviour:
   cooldown: 0.15
   maxInstances: 2
   priority: 70
-  loop: 1
+  loop: 0
   isSpatial: 0
   minDistance: 2
   maxDistance: 0
