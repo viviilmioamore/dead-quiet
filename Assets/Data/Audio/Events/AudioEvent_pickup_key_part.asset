@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5125536c710e04b46886deb9612e221d, type: 3}
+  m_Name: AudioEvent_pickup_key_part
+  m_EditorClassIdentifier: Assembly-CSharp::AudioEventData
+  id: pickup_key_part
+  mixerGroup: 2
+  clips:
+  - {fileID: 8300000, guid: 15cc29b12cb851c45b840296a5244ab5, type: 3}
+  volumeRange: {x: 0.9, y: 1}
+  pitchRange: {x: 0.94, y: 1.06}
+  cooldown: 0.1
+  maxInstances: 2
+  priority: 50
+  loop: 0
+  isSpatial: 0
+  minDistance: 2
+  maxDistance: 0
+  soundWaveReferenceRadius: 0

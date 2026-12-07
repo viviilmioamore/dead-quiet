@@ -100,6 +100,8 @@ public static class VanRepairState
         if (!taken) return false;
 
         installed[Key(s, r)] = Installed(s, r) + 1;
+        AudioManager.Instance.Play("part_install");
+        AudioManager.Instance.Play("repair_weld");
         Changed?.Invoke();
         PartInstalled?.Invoke(s, r, item);
         return true;

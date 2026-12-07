@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5125536c710e04b46886deb9612e221d, type: 3}
+  m_Name: AudioEvent_generator_loop
+  m_EditorClassIdentifier: Assembly-CSharp::AudioEventData
+  id: generator_loop
+  mixerGroup: 4
+  clips:
+  - {fileID: 8300000, guid: 2bba93162add2a6479b4c92b7d8ce932, type: 3}
+  volumeRange: {x: 0.9046825, y: 0.9046825}
+  pitchRange: {x: 1, y: 1}
+  cooldown: 0
+  maxInstances: 1
+  priority: 120
+  loop: 1
+  isSpatial: 1
+  minDistance: 2
+  maxDistance: 28
+  soundWaveReferenceRadius: 0

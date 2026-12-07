@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e2eb4cbd89eac743b8a50e3fa0d19e7, type: 3}
+  m_Name: AudioConfig
+  m_EditorClassIdentifier: Assembly-CSharp::AudioConfig
+  sceneCrossfadeDuration: 1.5
+  tensionFadeInDuration: 1
+  tensionReleaseDelay: 6
+  tensionFadeOutDuration: 2
+  duckDecibels: -6
+  duckDuration: 1
+  pauseMusicMultiplier: 0.42
+  menuThemeId: menu_theme
+  endingThemeId: ending_theme
+  creditsThemeId: credits_theme
+  sceneMappings:
+  - sceneName: Van
+    calmTrackId: van_theme
+    tensionTrackId: 
+  - sceneName: GasStation
+    calmTrackId: raid_calm_a
+    tensionTrackId: raid_tension
+  - sceneName: Supermarket
+    calmTrackId: raid_calm_a
+    tensionTrackId: raid_tension
+  - sceneName: ApartmentBlock
+    calmTrackId: raid_calm_a
+    tensionTrackId: raid_tension
+  - sceneName: AutoService
+    calmTrackId: raid_calm_b
+    tensionTrackId: raid_tension
+  - sceneName: Hospital
+    calmTrackId: raid_calm_b
+    tensionTrackId: raid_tension
+  - sceneName: Highway66Blockpost
+    calmTrackId: blockpost_theme
+    tensionTrackId: raid_tension

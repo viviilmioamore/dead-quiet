@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5125536c710e04b46886deb9612e221d, type: 3}
+  m_Name: AudioEvent_metal_clang
+  m_EditorClassIdentifier: Assembly-CSharp::AudioEventData
+  id: metal_clang
+  mixerGroup: 2
+  clips:
+  - {fileID: 8300000, guid: 367ddcee7ee28e74d9a1cdfd2f0c8b0a, type: 3}
+  - {fileID: 8300000, guid: 6f3eccf88834a0b4da9f52a1b39d2c32, type: 3}
+  - {fileID: 8300000, guid: e94646ee468eeef41854e86ee7b828ae, type: 3}
+  volumeRange: {x: 0.9, y: 1}
+  pitchRange: {x: 0.94, y: 1.06}
+  cooldown: 0.1
+  maxInstances: 4
+  priority: 65
+  loop: 0
+  isSpatial: 1
+  minDistance: 2
+  maxDistance: 22
+  soundWaveReferenceRadius: 12

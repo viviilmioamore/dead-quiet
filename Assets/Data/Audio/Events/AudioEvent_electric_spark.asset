@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5125536c710e04b46886deb9612e221d, type: 3}
+  m_Name: AudioEvent_electric_spark
+  m_EditorClassIdentifier: Assembly-CSharp::AudioEventData
+  id: electric_spark
+  mixerGroup: 2
+  clips:
+  - {fileID: 8300000, guid: 2c935d7d73d62784485756b190e1c40f, type: 3}
+  - {fileID: 8300000, guid: 8750e4eaf0a82ef45b8dacaaffae7193, type: 3}
+  volumeRange: {x: 0.9, y: 1}
+  pitchRange: {x: 0.94, y: 1.06}
+  cooldown: 0.15
+  maxInstances: 4
+  priority: 110
+  loop: 0
+  isSpatial: 1
+  minDistance: 2
+  maxDistance: 16
+  soundWaveReferenceRadius: 6

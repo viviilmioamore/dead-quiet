@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5125536c710e04b46886deb9612e221d, type: 3}
+  m_Name: AudioEvent_step_water
+  m_EditorClassIdentifier: Assembly-CSharp::AudioEventData
+  id: step_water
+  mixerGroup: 2
+  clips:
+  - {fileID: 8300000, guid: 8a49cc437a96a3940816ded1e62b85e1, type: 3}
+  - {fileID: 8300000, guid: 016dfc0c0cf5e79408b5658ae0ec0c5b, type: 3}
+  - {fileID: 8300000, guid: a8b5fed54166a3f47909e000b851fe75, type: 3}
+  volumeRange: {x: 0.9, y: 1}
+  pitchRange: {x: 0.94, y: 1.06}
+  cooldown: 0.08
+  maxInstances: 6
+  priority: 150
+  loop: 0
+  isSpatial: 1
+  minDistance: 2
+  maxDistance: 16
+  soundWaveReferenceRadius: 8

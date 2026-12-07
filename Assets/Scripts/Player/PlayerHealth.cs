@@ -42,16 +42,26 @@ public class PlayerHealth : MonoBehaviour
         currentHealth = Mathf.Max(0f, currentHealth - damage);
 
         Debug.Log($"Player hit: -{damage:F0} HP, now {currentHealth:F0}");
+        AudioManager.Instance.Play("player_hurt", transform.position);
         OnDamaged?.Invoke(damage, currentHealth);
+
+        if (currentHealth > 0f && currentHealth <= MaxHealth * 0.30f && !heartbeatHandle.IsValid)
+            heartbeatHandle = AudioManager.Instance.PlayLoop("heartbeat_low_hp");
 
         if (currentHealth <= 0f)
         {
             Die();
         }
     }
+    AudioHandle heartbeatHandle = AudioHandle.Invalid;
     public void Heal(float amount)
     {
-    currentHealth = Mathf.Min(MaxHealth, currentHealth + amount);
+        currentHealth = Mathf.Min(MaxHealth, currentHealth + amount);
+        if (currentHealth > MaxHealth * 0.30f && heartbeatHandle.IsValid)
+        {
+            AudioManager.Instance.Stop(heartbeatHandle, 0.5f);
+            heartbeatHandle = AudioHandle.Invalid;
+        }
     }
     private bool isDead;
 
@@ -60,6 +70,9 @@ public class PlayerHealth : MonoBehaviour
         if (isDead) return;
         if (BlockpostController.TryHandleCheckpointDeath(this)) return;
         isDead = true;
+        if (heartbeatHandle.IsValid) { AudioManager.Instance.Stop(heartbeatHandle, 0.2f); heartbeatHandle = AudioHandle.Invalid; }
+        AudioManager.Instance.Play("player_death", transform.position);
+        AudioManager.Instance.Play("game_over_sting");
         OnDied?.Invoke();
 
         // Death: the raid backpack is lost (never deposited), the stash is untouched.

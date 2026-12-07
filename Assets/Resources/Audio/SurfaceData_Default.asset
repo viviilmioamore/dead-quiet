@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72ef83cd67d61124a816f7cfdd47019c, type: 3}
+  m_Name: SurfaceData_Default
+  m_EditorClassIdentifier: Assembly-CSharp::SurfaceData
+  entries:
+  - surface: 0
+    footstepEventId: step_concrete
+  - surface: 1
+    footstepEventId: step_tile
+  - surface: 2
+    footstepEventId: step_wood
+  - surface: 3
+    footstepEventId: step_metal
+  - surface: 4
+    footstepEventId: step_gravel
+  - surface: 5
+    footstepEventId: step_grass
+  - surface: 6
+    footstepEventId: step_water
+  - surface: 7
+    footstepEventId: step_glass
+  - surface: 8
+    footstepEventId: step_carpet
+  crouchStepInterval: 0.62
+  walkStepInterval: 0.42
+  sprintStepInterval: 0.27
+  zombieStepInterval: 0.55
+  crouchAudioRadius: 2
+  walkAudioRadius: 6
+  sprintAudioRadius: 11
+  zombieMaxAudibleDistance: 16

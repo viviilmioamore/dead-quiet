@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5125536c710e04b46886deb9612e221d, type: 3}
+  m_Name: AudioEvent_player_hurt
+  m_EditorClassIdentifier: Assembly-CSharp::AudioEventData
+  id: player_hurt
+  mixerGroup: 2
+  clips:
+  - {fileID: 8300000, guid: 51f86a80d793fab459d9e9a1a946e1b7, type: 3}
+  - {fileID: 8300000, guid: f5963ab1c04118c4986df75610c2dd1b, type: 3}
+  - {fileID: 8300000, guid: f389539c95d79d14cbd4ae85438525d6, type: 3}
+  volumeRange: {x: 0.79973143, y: 0.9774496}
+  pitchRange: {x: 0.94, y: 1.06}
+  cooldown: 0.15
+  maxInstances: 2
+  priority: 40
+  loop: 0
+  isSpatial: 0
+  minDistance: 2
+  maxDistance: 0
+  soundWaveReferenceRadius: 0

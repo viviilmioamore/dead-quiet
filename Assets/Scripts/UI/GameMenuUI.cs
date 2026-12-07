@@ -30,6 +30,8 @@ public class GameMenuUI : MonoBehaviour
     TextMeshProUGUI masterValTmp;
     TextMeshProUGUI musicValTmp;
     TextMeshProUGUI sfxValTmp;
+    TextMeshProUGUI uiValTmp;
+    TextMeshProUGUI ambValTmp;
     TextMeshProUGUI qualityValTmp;
     TextMeshProUGUI scaleValTmp;
 
@@ -118,6 +120,13 @@ public class GameMenuUI : MonoBehaviour
 
         PlayerController.InputLocked = anyOpen;
         Time.timeScale = anyOpen ? 0f : 1f;
+
+        if (AudioManager.Instance != null)
+        {
+            if (AudioManager.Instance.Music != null)
+                AudioManager.Instance.Music.SetMenuMusicActive(state == ScreenState.MainMenu);
+            AudioManager.Instance.Play(anyOpen ? "ui_open_panel" : "ui_close_panel");
+        }
 
         if (state == ScreenState.MainMenu && mainAnim != null) mainAnim.PlayOpen();
         else if (state == ScreenState.Pause && pauseAnim != null) pauseAnim.PlayOpen();
@@ -214,7 +223,7 @@ public class GameMenuUI : MonoBehaviour
     {
         var panel = UIKit.NewRect("SettingsPanel", canvas.transform);
         panel.anchorMin = panel.anchorMax = panel.pivot = new Vector2(0.5f, 0.5f);
-        panel.sizeDelta = new Vector2(960f, 780f);
+        panel.sizeDelta = new Vector2(960f, 940f);
         UIKit.AddPanel(panel, t != null ? t.panelColor : new Color(0.08f, 0.09f, 0.11f, 0.94f));
         UIKit.AddBorder(panel.gameObject, t, t != null ? t.accentRust : (Color?)null);
 
@@ -240,6 +249,14 @@ public class GameMenuUI : MonoBehaviour
         sfxValTmp = AddStepRow(panel, "SFX Volume", t,
             () => { UISettingsStore.SfxVolume -= 0.1f; RefreshSettingsLabels(); },
             () => { UISettingsStore.SfxVolume += 0.1f; RefreshSettingsLabels(); });
+
+        uiValTmp = AddStepRow(panel, "UI Volume", t,
+            () => { UISettingsStore.UiVolume -= 0.1f; RefreshSettingsLabels(); },
+            () => { UISettingsStore.UiVolume += 0.1f; RefreshSettingsLabels(); });
+
+        ambValTmp = AddStepRow(panel, "Ambience Volume", t,
+            () => { UISettingsStore.AmbienceVolume -= 0.1f; RefreshSettingsLabels(); },
+            () => { UISettingsStore.AmbienceVolume += 0.1f; RefreshSettingsLabels(); });
 
         qualityValTmp = AddStepRow(panel, "Effects Quality", t,
             () => { CycleQuality(-1); RefreshSettingsLabels(); },
@@ -305,6 +322,8 @@ public class GameMenuUI : MonoBehaviour
         if (masterValTmp != null) masterValTmp.text = Mathf.RoundToInt(UISettingsStore.MasterVolume * 100f) + "%";
         if (musicValTmp != null) musicValTmp.text = Mathf.RoundToInt(UISettingsStore.MusicVolume * 100f) + "%";
         if (sfxValTmp != null) sfxValTmp.text = Mathf.RoundToInt(UISettingsStore.SfxVolume * 100f) + "%";
+        if (uiValTmp != null) uiValTmp.text = Mathf.RoundToInt(UISettingsStore.UiVolume * 100f) + "%";
+        if (ambValTmp != null) ambValTmp.text = Mathf.RoundToInt(UISettingsStore.AmbienceVolume * 100f) + "%";
         if (qualityValTmp != null) qualityValTmp.text = VFXManager.Instance != null ? VFXManager.Instance.Quality.ToString() : "High";
         if (scaleValTmp != null) scaleValTmp.text = UISettingsStore.UiScale.ToString("0.0") + "x";
     }

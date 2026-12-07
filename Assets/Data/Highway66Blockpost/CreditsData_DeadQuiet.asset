@@ -17,6 +17,9 @@ MonoBehaviour:
   cutsceneNotice: Cutscene coming soon.
   statsHeader: Run Summary
   creditsHeader: Credits
+  specialThanksLine: 
+  madeWithUnityLine: Made with Unity
+  speedUpCreditsHint: Press any key to skip credits
   mainMenuButtonLabel: Main Menu
   quitButtonLabel: Quit
   entries:
@@ -25,4 +28,6 @@ MonoBehaviour:
   - role: Art
     personName: '[Your Name]'
   - role: Music & SFX
-    personName: '[Placeholder]'
+    personName: Procedurally synthesized for this project
+  - role: Additional sounds
+    personName: CC0 / Pixabay

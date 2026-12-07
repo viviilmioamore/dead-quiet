@@ -111,6 +111,7 @@ public class PlayerInventory : MonoBehaviour
                 {
                     s.count++;
                     Changed?.Invoke();
+                    AudioManager.Instance.Play(item.category == ItemCategory.KeyPart ? "pickup_key_part" : "pickup_item");
                     if (!silent) Notify("Picked up: " + item.displayName);
                     return true;
                 }
@@ -120,11 +121,13 @@ public class PlayerInventory : MonoBehaviour
         // Need a new slot
         if (UsedSlots + Mathf.Max(1, item.slotsTaken) > config.slotCount)
         {
+            AudioManager.Instance.Play("inventory_full");
             if (!silent) Notify("Backpack is full!");
             return false;
         }
         slots.Add(new InventorySlot(item, 1));
         Changed?.Invoke();
+        AudioManager.Instance.Play(item.category == ItemCategory.KeyPart ? "pickup_key_part" : "pickup_item");
         if (!silent) Notify("Picked up: " + item.displayName);
         return true;
     }

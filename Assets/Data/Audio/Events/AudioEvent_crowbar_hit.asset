@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5125536c710e04b46886deb9612e221d, type: 3}
+  m_Name: AudioEvent_crowbar_hit
+  m_EditorClassIdentifier: Assembly-CSharp::AudioEventData
+  id: crowbar_hit
+  mixerGroup: 2
+  clips:
+  - {fileID: 8300000, guid: 7f38afea974831441ab654e4e6e30904, type: 3}
+  - {fileID: 8300000, guid: 1e52a3553ec887943b1118492c8c94d1, type: 3}
+  volumeRange: {x: 0.9, y: 1}
+  pitchRange: {x: 0.94, y: 1.06}
+  cooldown: 0.08
+  maxInstances: 4
+  priority: 65
+  loop: 0
+  isSpatial: 1
+  minDistance: 2
+  maxDistance: 16
+  soundWaveReferenceRadius: 6

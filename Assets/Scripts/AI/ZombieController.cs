@@ -413,10 +413,13 @@ public class ZombieController : MonoBehaviour, IHearSound
             case ZombieState.Suspicious:
                 suspiciousWaitTimer = 0f;
                 arrivedAtSound = false;
+                AudioManager.Instance.Play("zombie_suspicious", transform.position, 8f);
                 break;
 
             case ZombieState.Alert:
                 lostSightTimer = 0f;
+                AudioManager.Instance.Play("zombie_alert_scream", transform.position, config != null ? config.ScreamRadius : 5f);
+                if (AudioManager.Instance.Music != null) AudioManager.Instance.Music.Duck();
                 // Emit scream soundwave
                 isScreaming = true;
                 lastScreamTime = Time.time;

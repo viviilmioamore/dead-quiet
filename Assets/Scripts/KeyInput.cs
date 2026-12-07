@@ -76,6 +76,36 @@ public static class KeyInput
 #endif
     }
 
+    // Hold Space or Esc to skip cutscene to credits
+    public static bool CutsceneSkipHeld()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return Keyboard.current != null && (Keyboard.current.spaceKey.isPressed || Keyboard.current.escapeKey.isPressed);
+#else
+        return Input.GetKey(KeyCode.Space) || Input.GetKey(KeyCode.Escape);
+#endif
+    }
+
+    // Any key held speeds up credits scroll
+    public static bool AnyKeyHeld()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return Keyboard.current != null && Keyboard.current.anyKey.isPressed;
+#else
+        return Input.anyKey;
+#endif
+    }
+
+    // M toggles global audio mute
+    public static bool MuteTogglePressed()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return Keyboard.current != null && Keyboard.current.mKey.wasPressedThisFrame;
+#else
+        return Input.GetKeyDown(KeyCode.M);
+#endif
+    }
+
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
     // F10 dev helper: grants keycard and raises barrier in Highway66Blockpost
     public static bool DevBlockpostSkipPressed()
@@ -84,6 +114,16 @@ public static class KeyInput
         return Keyboard.current != null && Keyboard.current.f10Key.wasPressedThisFrame;
 #else
         return Input.GetKeyDown(KeyCode.F10);
+#endif
+    }
+
+    // F11 dev helper: triggers the ending cutscene from any scene
+    public static bool DevCutsceneTriggerPressed()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return Keyboard.current != null && Keyboard.current.f11Key.wasPressedThisFrame;
+#else
+        return Input.GetKeyDown(KeyCode.F11);
 #endif
     }
 #endif

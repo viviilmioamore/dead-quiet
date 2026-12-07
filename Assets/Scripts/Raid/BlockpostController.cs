@@ -306,6 +306,9 @@ public class BlockpostController : MonoBehaviour
 
         float genNoise = waveData != null ? waveData.generatorNoiseRadius : 42f;
         SoundSystem.Emit(origin, genNoise);
+        AudioManager.Instance.Play("generator_start", origin, genNoise);
+        AudioManager.Instance.PlayLoop("generator_loop", generatorPosition);
+        AudioManager.Instance.Play("siren_alarm", origin, waveData != null ? waveData.sirenPulseRadius : 55f);
         nextSirenPulseTime = Time.time + (waveData != null ? waveData.sirenPulseInterval : 5.5f);
 
         if (VFXManager.Instance != null)
@@ -328,6 +331,7 @@ public class BlockpostController : MonoBehaviour
         barrierRaised = true;
         currentStage = Stage.RunToVan;
         checkpointActive = true;
+        AudioManager.Instance.Play("barrier_raise", boomGatePivot != null ? boomGatePivot.position : transform.position, 14f);
 
         if (boomGateCollider != null)
             boomGateCollider.enabled = false;
@@ -559,62 +563,24 @@ public class BlockpostController : MonoBehaviour
             zc.enabled = false;
         }
 
-        // Smooth camera pan to van + fade out siren/generator audio + fade to black (1.5s)
-        Camera cam = Camera.main;
-        CameraFollow follow = cam != null ? cam.GetComponent<CameraFollow>() : null;
-        if (follow != null) follow.enabled = false;
-
-        float fadeDur = objectiveData != null
-            ? Mathf.Max(0.4f, objectiveData.finishFadeDuration)
-            : (waveData != null ? Mathf.Max(0.4f, waveData.finishFadeDuration) : 1.5f);
-
-        Vector3 camStart = cam != null ? cam.transform.position : Vector3.zero;
-        Vector3 camTarget = camStart;
-        if (cam != null && vanCameraTarget != null)
-        {
-            camTarget = new Vector3(vanCameraTarget.position.x, vanCameraTarget.position.y, camStart.z);
-            if (follow != null) camTarget = follow.ClampPosition(camTarget, 0f);
-        }
-
-        float sirenStartVol = sirenAudio != null ? sirenAudio.volume : 0f;
-        float genStartVol = generatorAudio != null ? generatorAudio.volume : 0f;
-
-        if (fadeGroup != null)
-        {
-            fadeGroup.gameObject.SetActive(true);
-            fadeGroup.blocksRaycasts = true;
-            fadeGroup.alpha = 0f;
-        }
-
-        float t = 0f;
-        while (t < 1f)
-        {
-            t += Time.unscaledDeltaTime / fadeDur;
-            float k = Mathf.Clamp01(t);
-            if (cam != null)
-                cam.transform.position = Vector3.Lerp(camStart, camTarget, Mathf.SmoothStep(0f, 1f, k));
-            if (sirenAudio != null) sirenAudio.volume = Mathf.Lerp(sirenStartVol, 0f, k);
-            if (generatorAudio != null) generatorAudio.volume = Mathf.Lerp(genStartVol, 0f, k);
-            if (fadeGroup != null) fadeGroup.alpha = k;
-            yield return null;
-        }
-
-        if (sirenAudio != null) sirenAudio.Stop();
-        if (generatorAudio != null) generatorAudio.Stop();
+        // Mute siren to quiet background rumble
+        if (sirenAudio != null) sirenAudio.volume *= 0.2f;
+        if (generatorAudio != null) generatorAudio.volume *= 0.2f;
 
         // Mark game completed in save (not stuck in raid; New Game starts fresh)
         MapState.MarkGameCompleted();
+        AudioManager.Instance.Play("building_cleared");
 
-        // Fire OnBlockpostCompleted -> EndingCutsceneController.PlayEnding() opens EndingScreen
+        yield return null;
+
+        // Fire OnBlockpostCompleted -> EndingCutsceneController.PlayEnding() runs the full 4-shot cutscene + credits
         if (OnBlockpostCompleted != null)
         {
             OnBlockpostCompleted.Invoke();
         }
         else
         {
-            var cutscene = FindFirstObjectByType<EndingCutsceneController>();
-            if (cutscene != null) cutscene.PlayEnding();
-            else EndingScreen.Show(null);
+            EndingCutsceneController.PlayGlobal();
         }
     }
 

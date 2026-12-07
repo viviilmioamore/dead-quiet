@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5125536c710e04b46886deb9612e221d, type: 3}
+  m_Name: AudioEvent_zombie_idle
+  m_EditorClassIdentifier: Assembly-CSharp::AudioEventData
+  id: zombie_idle
+  mixerGroup: 2
+  clips:
+  - {fileID: 8300000, guid: 3596a5de68c011640aca64eafd18e61a, type: 3}
+  - {fileID: 8300000, guid: cb50f094384e44d49965e14769dd26be, type: 3}
+  - {fileID: 8300000, guid: d1b05cc0765b94e4cae5d40a3a32500f, type: 3}
+  volumeRange: {x: 0.79757196, y: 0.9748102}
+  pitchRange: {x: 0.94, y: 1.06}
+  cooldown: 1.2
+  maxInstances: 4
+  priority: 170
+  loop: 0
+  isSpatial: 1
+  minDistance: 2
+  maxDistance: 14
+  soundWaveReferenceRadius: 4

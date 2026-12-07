@@ -1274,11 +1274,12 @@ public static class Highway66BlockpostBuilder
         foreach (var bi in Object.FindObjectsByType<BlockpostInteractable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             bi.controller = ctrl;
 
-        // Cutscene hook subscribing to OnBlockpostCompleted -> opens EndingScreen
+        // Cutscene hook subscribing to OnBlockpostCompleted -> plays full 4-shot ending cutscene + credits
         var cutsceneGo = new GameObject("EndingCutsceneController");
         cutsceneGo.transform.SetParent(levelRoot, false);
         var cutscene = cutsceneGo.AddComponent<EndingCutsceneController>();
-        cutscene.creditsData = CreateCreditsDataAsset();
+        cutscene.cutsceneData = AssetDatabase.LoadAssetAtPath<CutsceneData>("Assets/Resources/Cutscene/CutsceneData_Ending.asset");
+        cutscene.creditsData = AssetDatabase.LoadAssetAtPath<CreditsData>("Assets/Resources/Cutscene/CreditsData_DeadQuiet.asset") ?? CreateCreditsDataAsset();
     }
 
     // ---------------- Build Settings ----------------

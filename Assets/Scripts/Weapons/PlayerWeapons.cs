@@ -258,6 +258,7 @@ public class PlayerWeapons : MonoBehaviour
             float finalDamage = (isBackstab && undetected) ? damage * backstabMult : damage;
             VFXManager.Instance.Play("hit_blood", hit.transform.position, facingAngle);
             VFXManager.Instance.SpawnBloodDecal(hit.transform.position);
+            AudioManager.Instance.Play("knife_hit_flesh", hit.transform.position, 4f);
             health.TakeDamage(finalDamage, isBackstab);
             break; // One target per swing
         }
@@ -286,6 +287,7 @@ public class PlayerWeapons : MonoBehaviour
     {
         if (magazineAmmo <= 0)
         {
+            AudioManager.Instance.Play("empty_click", transform.position, 3f);
             TryStartReload();
             return;
         }
@@ -303,6 +305,9 @@ public class PlayerWeapons : MonoBehaviour
         bool suppressed = hasSuppressor && suppressorShotsRemaining > 0;
         float noise = suppressed ? noiseSuppressed : noiseUnsuppressed;
         SoundSystem.Emit(transform.position, noise);
+        AudioManager.Instance.Play(suppressed ? "pistol_suppressed" : "pistol_shot", transform.position, noise);
+        if (!suppressed && AudioManager.Instance.Music != null)
+            AudioManager.Instance.Music.Duck();
 
         if (suppressed)
         {
@@ -378,6 +383,7 @@ public class PlayerWeapons : MonoBehaviour
     {
         if (isReloading) return;
         if (reserveAmmo <= 0) return;
+        AudioManager.Instance.Play("reload", transform.position, 4f);
         if (magazineAmmo >= MagazineSize) return;
 
         isReloading = true;

@@ -225,24 +225,76 @@ public static class UISettingsStore
     const string MasterKey = "DeadQuiet.Audio.Master";
     const string MusicKey = "DeadQuiet.Audio.Music";
     const string SfxKey = "DeadQuiet.Audio.SFX";
+    const string UiKey = "DeadQuiet.Audio.UI";
+    const string AmbienceKey = "DeadQuiet.Audio.Ambience";
+    const string MuteKey = "DeadQuiet.Audio.Muted";
     const string ScaleKey = "DeadQuiet.UI.Scale";
+
+    public static bool IsMuted
+    {
+        get => PlayerPrefs.GetInt(MuteKey, 0) == 1;
+        set
+        {
+            PlayerPrefs.SetInt(MuteKey, value ? 1 : 0);
+            PlayerPrefs.Save();
+            NotifyAudioManager();
+        }
+    }
 
     public static float MasterVolume
     {
         get => PlayerPrefs.GetFloat(MasterKey, 1f);
-        set { float v = Mathf.Clamp01(value); PlayerPrefs.SetFloat(MasterKey, v); AudioListener.volume = v; PlayerPrefs.Save(); }
+        set
+        {
+            float v = Mathf.Clamp01(value);
+            PlayerPrefs.SetFloat(MasterKey, v);
+            PlayerPrefs.Save();
+            NotifyAudioManager();
+        }
     }
 
     public static float MusicVolume
     {
         get => PlayerPrefs.GetFloat(MusicKey, 0.8f);
-        set { PlayerPrefs.SetFloat(MusicKey, Mathf.Clamp01(value)); PlayerPrefs.Save(); }
+        set
+        {
+            PlayerPrefs.SetFloat(MusicKey, Mathf.Clamp01(value));
+            PlayerPrefs.Save();
+            NotifyAudioManager();
+        }
     }
 
     public static float SfxVolume
     {
         get => PlayerPrefs.GetFloat(SfxKey, 1f);
-        set { PlayerPrefs.SetFloat(SfxKey, Mathf.Clamp01(value)); PlayerPrefs.Save(); }
+        set
+        {
+            PlayerPrefs.SetFloat(SfxKey, Mathf.Clamp01(value));
+            PlayerPrefs.Save();
+            NotifyAudioManager();
+        }
+    }
+
+    public static float UiVolume
+    {
+        get => PlayerPrefs.GetFloat(UiKey, 1f);
+        set
+        {
+            PlayerPrefs.SetFloat(UiKey, Mathf.Clamp01(value));
+            PlayerPrefs.Save();
+            NotifyAudioManager();
+        }
+    }
+
+    public static float AmbienceVolume
+    {
+        get => PlayerPrefs.GetFloat(AmbienceKey, 0.85f);
+        set
+        {
+            PlayerPrefs.SetFloat(AmbienceKey, Mathf.Clamp01(value));
+            PlayerPrefs.Save();
+            NotifyAudioManager();
+        }
     }
 
     public static float UiScale
@@ -257,10 +309,17 @@ public static class UISettingsStore
         }
     }
 
+    static void NotifyAudioManager()
+    {
+        AudioListener.volume = IsMuted ? 0f : MasterVolume;
+        var mgr = Object.FindFirstObjectByType<AudioManager>();
+        if (mgr != null) mgr.ApplyAllMixerVolumes();
+    }
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
     static void ApplySavedOnLoad()
     {
-        AudioListener.volume = MasterVolume;
+        NotifyAudioManager();
         if (UIStyleHelper.Settings != null)
             UIStyleHelper.Settings.uiScale = UiScale;
     }

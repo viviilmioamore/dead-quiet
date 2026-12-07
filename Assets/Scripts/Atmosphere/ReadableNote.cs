@@ -27,6 +27,7 @@ public class ReadableNote : MonoBehaviour
 
         if (inRange && !NoteReaderUI.Instance.IsOpen && KeyInput.InteractPressed())
         {
+            AudioManager.Instance.Play("note_pickup", transform.position);
             NoteReaderUI.Instance.Open(data);
         }
     }

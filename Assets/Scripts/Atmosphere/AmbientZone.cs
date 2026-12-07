@@ -9,6 +9,7 @@ public class AmbientZone : MonoBehaviour
     AudioSource source;
     Transform player;
     float nextOneShotTime;
+    float nextRandomOverlayTime;
 
     static readonly Dictionary<AmbientSoundKind, AudioClip> synthCache = new Dictionary<AmbientSoundKind, AudioClip>();
 
@@ -56,13 +57,21 @@ public class AmbientZone : MonoBehaviour
 
         if (data.looping)
         {
-            source.volume = data.volume * smooth;
+            source.volume = data.volume * smooth * UISettingsStore.AmbienceVolume;
+            // Rare random ambient one-shots on top (drips, creaks, distant rumble) via AudioManager
+            if (smooth > 0.05f && data.randomOneShotEventIds != null && data.randomOneShotEventIds.Length > 0 && Time.time >= nextRandomOverlayTime)
+            {
+                nextRandomOverlayTime = Time.time + Random.Range(data.oneShotIntervalMin, Mathf.Max(data.oneShotIntervalMin, data.oneShotIntervalMax));
+                string id = data.randomOneShotEventIds[Random.Range(0, data.randomOneShotEventIds.Length)];
+                if (!string.IsNullOrEmpty(id))
+                    AudioManager.Instance.Play(id, transform.position);
+            }
         }
         else if (smooth > 0.02f && Time.time >= nextOneShotTime)
         {
             nextOneShotTime = Time.time + Random.Range(data.oneShotIntervalMin, Mathf.Max(data.oneShotIntervalMin, data.oneShotIntervalMax));
             source.pitch = 1f + Random.Range(-data.pitchVariation, data.pitchVariation);
-            source.PlayOneShot(source.clip, data.volume * smooth);
+            source.PlayOneShot(source.clip, data.volume * smooth * UISettingsStore.AmbienceVolume);
         }
     }
 

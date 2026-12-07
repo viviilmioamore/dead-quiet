@@ -74,11 +74,14 @@ public class ZombieHealth : MonoBehaviour
         }
 
         OnDamaged?.Invoke();
+        AudioManager.Instance.Play("zombie_hit", transform.position);
         return false;
     }
 
     private void Die()
     {
+        AudioManager.Instance.Play("zombie_death", transform.position);
+        AudioManager.Instance.Play("zombie_body_fall", transform.position);
         OnDied?.Invoke();
         var hear = GetComponent<IHearSound>();
         if (hear != null)

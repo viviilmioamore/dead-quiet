@@ -23,4 +23,8 @@ public class AmbientZoneData : ScriptableObject
     public float oneShotIntervalMin = 4.0f;
     public float oneShotIntervalMax = 11.0f;
     [Range(0f, 0.3f)] public float pitchVariation = 0.08f;
+
+    [Header("AudioManager Event IDs (optional; empty = silent/fallback)")]
+    public string loopEventId = "";
+    public string[] randomOneShotEventIds;
 }

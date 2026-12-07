@@ -70,4 +70,5 @@ Every small part has at least `(required + 1)` total across multiple buildings; 
 
 ## 7. Dev Testing Helper (Editor & Development Build Only)
 
-- In `Highway66Blockpost`, pressing **`F10`** (compiled out of Release builds via `#if UNITY_EDITOR || DEVELOPMENT_BUILD`) immediately grants `Item_HighwayKeycard`, opens the boom gate, and sets the barrier-raised flag so the van finish sequence (`[E] Drive away` → fade → `OnBlockpostCompleted` → `EndingCutsceneController.PlayEnding()` → `EndingScreen`) can be tested in seconds.
+- In `Highway66Blockpost`, pressing **`F10`** (compiled out of Release builds via `#if UNITY_EDITOR || DEVELOPMENT_BUILD`) immediately grants `Item_HighwayKeycard`, opens the boom gate, and sets the barrier-raised flag so the van finish sequence (`[E] Drive away` → `OnBlockpostCompleted` → `EndingCutsceneController.PlayEnding()`) can be tested in seconds.
+- From **any scene**, pressing **`F11`** (Editor & Development Build only) immediately launches the full 4-shot ending cutscene and scrolling credits (`EndingCutsceneController.PlayGlobal()`).

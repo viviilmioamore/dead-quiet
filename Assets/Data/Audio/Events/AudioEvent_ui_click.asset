@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5125536c710e04b46886deb9612e221d, type: 3}
+  m_Name: AudioEvent_ui_click
+  m_EditorClassIdentifier: Assembly-CSharp::AudioEventData
+  id: ui_click
+  mixerGroup: 3
+  clips:
+  - {fileID: 8300000, guid: d4878536de5fa0a469539c35142b480d, type: 3}
+  - {fileID: 8300000, guid: cf4c55292e5341c4383b5a3a61cdce8b, type: 3}
+  - {fileID: 8300000, guid: dec44fe6288d4194988b200b3c90b213, type: 3}
+  volumeRange: {x: 0.9, y: 1}
+  pitchRange: {x: 0.94, y: 1.06}
+  cooldown: 0.04
+  maxInstances: 3
+  priority: 100
+  loop: 0
+  isSpatial: 0
+  minDistance: 2
+  maxDistance: 0
+  soundWaveReferenceRadius: 0

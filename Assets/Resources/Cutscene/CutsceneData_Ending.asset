@@ -1,0 +1,210 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6380b5474166e348881ee91f70f9732, type: 3}
+  m_Name: CutsceneData_Ending
+  m_EditorClassIdentifier: Assembly-CSharp::CutsceneData
+  timelineAsset: {fileID: 11400000, guid: ae4416e05464d0a4586235fbdc1d6a7d, type: 2}
+  shot1Duration: 14
+  shot2Duration: 8
+  shot3Duration: 10
+  shot4TitleHold: 4.5
+  letterboxAnimDuration: 0.6
+  letterboxRetractDuration: 0.4
+  letterboxHeightFraction: 0.11
+  shot1To2Crossfade: 0.55
+  shot2To3Crossfade: 1
+  shot3To4Crossfade: 1.5
+  skipHoldDuration: 1
+  vanLengthTiles: 3.2
+  vanWobbleDegrees: 2.5
+  engineFlickerDuration: 1.5
+  slowMoLeadSeconds: 1.5
+  hitStopDuration: 0.08
+  impactShakeStrength: 0.55
+  impactShakeDuration: 0.55
+  driveShakeMax: 0.1
+  cameraOrthoSizeShot1: 6.4
+  vanAccelCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  slowMoCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.15
+      value: 0.25
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 0.7
+      value: 0.25
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  headlightColor: {r: 1, g: 0.92, b: 0.72, a: 1}
+  headlightIntensity: 1.45
+  headlightRange: 13.5
+  taillightColor: {r: 1, g: 0.15, b: 0.12, a: 1}
+  taillightIntensity: 1.15
+  taillightRange: 3.5
+  anchorFrontLeftHeadlight: {x: -0.46, y: 1.48}
+  anchorFrontRightHeadlight: {x: 0.46, y: 1.48}
+  anchorRearLeftTail: {x: -0.46, y: -1.52}
+  anchorRearRightTail: {x: 0.46, y: -1.52}
+  anchorExhaust: {x: -0.24, y: -1.62}
+  anchorFrontBumper: {x: 0, y: 1.6}
+  anchorWheelFL: {x: -0.62, y: 0.92}
+  anchorWheelFR: {x: 0.62, y: 0.92}
+  anchorWheelRL: {x: -0.62, y: -0.96}
+  anchorWheelRR: {x: 0.62, y: -0.96}
+  coverOverscan: 1.12
+  cutsceneCameraBgColor: {r: 0.055, g: 0.082, b: 0.125, a: 1}
+  cockpitZoomStart: 1
+  cockpitZoomEnd: 1.08
+  cockpitSwayAmplitude: 6
+  cockpitRoadTremor: 2.2
+  cockpitAmberOverlay: {r: 1, g: 0.62, b: 0.18, a: 0.14}
+  dawnZoomStart: 1.1
+  dawnZoomEnd: 1.02
+  dawnPanPixels: 54
+  dawnWarmOverlay: {r: 1, g: 0.78, b: 0.42, a: 0.22}
+  creditsScrimColor: {r: 0.05, g: 0.08, b: 0.13, a: 0.42}
+  creditsScrollSpeed: 72
+  creditsFastMultiplier: 3.5
+  smokeDriftSpeed: 14
+  titleGlowColor: {r: 0.95, g: 0.65, b: 0.2, a: 0.55}
+  subtitleShot1: The gate is open.
+  subtitleShot2: Don't look back.
+  subtitleShot3: Somewhere ahead, it's quiet.
+  skipPromptText: Hold Space to skip
+  vanDefaultSprite: {fileID: -8567664103961665752, guid: e52fc7e8a568c8146aa5d78ea7ad8d30, type: 3}
+  vanDamagedSprite: {fileID: 5887540628999297296, guid: 08f47ade2a0b6a04a8432a33a5b1e310, type: 3}
+  illusCockpitSprite: {fileID: 5109113745043721780, guid: 95e2ee928e64aba4691ef86d4773b0d1, type: 3}
+  illusDawnSprite: {fileID: 8591945690875126093, guid: 0d5a1e51ac63f034ba079ede55d3494a, type: 3}
+  illusTitleBgSprite: {fileID: 2153875208201737584, guid: aba4b4fc2623c2e4894d87b21e1e0261, type: 3}
+  boomBarrierLeftSprite: {fileID: -748777540161327282, guid: 0b33dd5607f4b2d4b96e6ae30634157f, type: 3}
+  boomBarrierRightSprite: {fileID: 6550225408654830666, guid: 1587aa4684f889e408d73dcb19c81ec9, type: 3}
+  debrisSprites:
+  - {fileID: 3982865920080343271, guid: 48fd701a0f8c8ef4fa469a9753b9a94f, type: 3}
+  - {fileID: -3806605336123270868, guid: 8496f3127d685bd41bd8c855a913c9e8, type: 3}
+  - {fileID: -1587248801102439019, guid: 6d03055abdf678c48b464a348b3851e9, type: 3}
+  - {fileID: -4259193267809154427, guid: bdd45474d3153d248967d5fec06430bb, type: 3}
+  - {fileID: -223420885023225545, guid: 94ad4f5861e036047bae6a1dc500d6ff, type: 3}
+  - {fileID: 2822185993248965171, guid: 445c7286e14be6145a7304bd04c3ad4b, type: 3}
+  - {fileID: -2745012555710111337, guid: c4b5e939be543a3439cf9f4a74696c47, type: 3}
+  - {fileID: -5140601542345953620, guid: bc08b1fd4589f864da186fdd69c58c46, type: 3}
+  skipCircleSprite: {fileID: -2413806693520163455, guid: ded0039cc74201f42a247c916c1508f5, type: 3}
+  zombiePrefab: {fileID: 1088377031822757187, guid: 6b13f53a0dfcdb74cacc2b08759799df, type: 3}
+  light2DTemplatePrefab: {fileID: 447869525426718360, guid: acecc5848623eb348b7b9a439516d43b, type: 3}
+  engineStart:
+    slotName: engine_start
+    clip: {fileID: 8300000, guid: 6f42ae7051eb75d42b845f59555987b1, type: 3}
+    volume: 0.75
+    triggerTime: 0.4
+    loop: 0
+  engineRevLoop:
+    slotName: engine_rev_loop
+    clip: {fileID: 8300000, guid: 08f5c3113a0830c4ea8f9baa84fb2221, type: 3}
+    volume: 0.65
+    triggerTime: 1.6
+    loop: 1
+  tireSkid:
+    slotName: tire_skid
+    clip: {fileID: 8300000, guid: 83b0a810cca990445a6d5d8596599e3b, type: 3}
+    volume: 0.7
+    triggerTime: 2.2
+    loop: 0
+  impact:
+    slotName: impact
+    clip: {fileID: 8300000, guid: cd18eaabfc813b043b58416a4ab48900, type: 3}
+    volume: 0.9
+    triggerTime: 9
+    loop: 0
+  debris:
+    slotName: debris
+    clip: {fileID: 8300000, guid: 9829e3c8a6694b84fa98b771a8afe2af, type: 3}
+    volume: 0.75
+    triggerTime: 9.05
+    loop: 0
+  zombieHit:
+    slotName: zombie_hit
+    clip: {fileID: 8300000, guid: 370db073a844754469a966c8058d87f6, type: 3}
+    volume: 0.7
+    triggerTime: 6
+    loop: 0
+  wind:
+    slotName: wind
+    clip: {fileID: 8300000, guid: eb09459e9fd81e147997b7d3de9368d9, type: 3}
+    volume: 0.45
+    triggerTime: 14
+    loop: 1
+  music:
+    slotName: music
+    clip: {fileID: 8300000, guid: 9ce47ac9f62547a42957a5d1291055a8, type: 3}
+    volume: 0.6
+    triggerTime: 0
+    loop: 1
+  creditsMusic:
+    slotName: credits_music
+    clip: {fileID: 8300000, guid: cc6d02c81d634114398e5d5d2c2a7415, type: 3}
+    volume: 0.65
+    triggerTime: 32
+    loop: 1
