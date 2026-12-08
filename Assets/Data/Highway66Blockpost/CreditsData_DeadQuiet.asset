@@ -24,9 +24,9 @@ MonoBehaviour:
   quitButtonLabel: Quit
   entries:
   - role: Design & Development
-    personName: '[Your Name]'
+    personName: 'Arina ViviDev'
   - role: Art
-    personName: '[Your Name]'
+    personName: 'Arina ViviDev'
   - role: Music & SFX
     personName: Procedurally synthesized for this project
   - role: Additional sounds

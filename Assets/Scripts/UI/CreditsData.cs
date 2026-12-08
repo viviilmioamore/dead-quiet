@@ -30,8 +30,8 @@ public class CreditsData : ScriptableObject
     [Header("Credits List")]
     public List<CreditEntry> entries = new List<CreditEntry>
     {
-        new CreditEntry { role = "Design & Development", personName = "[Your Name]" },
-        new CreditEntry { role = "Art", personName = "[Your Name]" },
+        new CreditEntry { role = "Design & Development", personName = "Arina ViviDev" },
+        new CreditEntry { role = "Art", personName = "Arina ViviDev" },
         new CreditEntry { role = "Music & SFX", personName = "[Placeholder]" },
     };
 }

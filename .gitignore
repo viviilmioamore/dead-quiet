@@ -1,3 +1,4 @@
+# Unity generated
 [Ll]ibrary/
 [Tt]emp/
 [Oo]bj/
@@ -5,7 +6,46 @@
 [Bb]uilds/
 [Ll]ogs/
 [Uu]ser[Ss]ettings/
+[Mm]emoryCaptures/
+[Rr]ecordings/
+
+# Never commit large archives of builds
+*.zip
+
+# IDE / OS files
 .vs/
 .idea/
+.vscode/
 *.csproj
+*.unityproj
 *.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+.DS_Store
+Thumbs.db
+
+# Unity auto-generated meta for IDE
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Crash and profiling
+sysinfo.txt
+crashlytics-build.properties
+/[Aa]ssets/[Aa]ssets[Dd]ata[Cc]ache*
+*.apk
+*.aab
+*.unitypackage
+*.app
+
+# Rider
+/[Aa]ssets/Plugins/Editor/JetBrains*

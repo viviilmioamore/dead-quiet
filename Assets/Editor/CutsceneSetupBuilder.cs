@@ -274,8 +274,8 @@ public static class CutsceneSetupBuilder
         {
             cd.entries = new List<CreditsData.CreditEntry>
             {
-                new CreditsData.CreditEntry { role = "Design & Development", personName = "[Your Name]" },
-                new CreditsData.CreditEntry { role = "Art", personName = "[Your Name]" },
+                new CreditsData.CreditEntry { role = "Design & Development", personName = "Arina ViviDev" },
+                new CreditsData.CreditEntry { role = "Art", personName = "Arina ViviDev" },
                 new CreditsData.CreditEntry { role = "Music & SFX", personName = "[Placeholder]" },
             };
         }

@@ -127,9 +127,9 @@ public class EndingScreen : MonoBehaviour
         }
         else
         {
-            UIKit.AddText("CreditFallback1", credBox, "Design & Development: [Your Name]", UITextRole.Small, light, TextAlignmentOptions.Center, false, t)
+            UIKit.AddText("CreditFallback1", credBox, "Design & Development: Arina ViviDev", UITextRole.Small, light, TextAlignmentOptions.Center, false, t)
                 .gameObject.AddComponent<LayoutElement>().preferredHeight = 34f;
-            UIKit.AddText("CreditFallback2", credBox, "Art: [Your Name]", UITextRole.Small, light, TextAlignmentOptions.Center, false, t)
+            UIKit.AddText("CreditFallback2", credBox, "Art: Arina ViviDev", UITextRole.Small, light, TextAlignmentOptions.Center, false, t)
                 .gameObject.AddComponent<LayoutElement>().preferredHeight = 34f;
             UIKit.AddText("CreditFallback3", credBox, "Music & SFX: [Placeholder]", UITextRole.Small, light, TextAlignmentOptions.Center, false, t)
                 .gameObject.AddComponent<LayoutElement>().preferredHeight = 34f;
